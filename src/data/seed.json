@@ -1,0 +1,853 @@
+{
+  "categories": [
+    {
+      "id": "churros",
+      "name": {
+        "fr": "Churros",
+        "ar": "شوروس",
+        "en": "Churros"
+      },
+      "order": 1,
+      "visible": true
+    },
+    {
+      "id": "ice-cream",
+      "name": {
+        "fr": "Glaces",
+        "ar": "مثلجات",
+        "en": "Ice cream"
+      },
+      "order": 2,
+      "visible": true
+    },
+    {
+      "id": "toppings",
+      "name": {
+        "fr": "Sauces & chocolat",
+        "ar": "صلصات وشوكولاتة",
+        "en": "Sauces & chocolate"
+      },
+      "order": 3,
+      "visible": true
+    },
+    {
+      "id": "brownies",
+      "name": {
+        "fr": "Brownies",
+        "ar": "براونيز",
+        "en": "Brownies"
+      },
+      "order": 4,
+      "visible": true
+    },
+    {
+      "id": "drinks",
+      "name": {
+        "fr": "Boissons",
+        "ar": "مشروبات",
+        "en": "Drinks"
+      },
+      "order": 5,
+      "visible": true
+    },
+    {
+      "id": "extras",
+      "name": {
+        "fr": "Extras",
+        "ar": "إضافات",
+        "en": "Extras"
+      },
+      "order": 6,
+      "visible": true
+    }
+  ],
+  "products": [
+    {
+      "id": "churros-classico",
+      "categoryId": "churros",
+      "name": {
+        "fr": "Churros Classico",
+        "ar": "شوروس كلاسيكو",
+        "en": "Classic churros"
+      },
+      "desc": {
+        "fr": "3 pièces",
+        "ar": "3 قطع",
+        "en": "3 pieces"
+      },
+      "price": 250,
+      "image": "/media/churros-closeup.jpg",
+      "tags": [],
+      "available": true,
+      "featured": true,
+      "pieces": 3
+    },
+    {
+      "id": "churros-choco",
+      "categoryId": "churros",
+      "name": {
+        "fr": "Churros Choco",
+        "ar": "شوروس شوكو",
+        "en": "Choco churros"
+      },
+      "desc": {
+        "fr": "4 pièces",
+        "ar": "4 قطع",
+        "en": "4 pieces"
+      },
+      "price": 400,
+      "image": "/media/churros-box-open.jpg",
+      "tags": [],
+      "available": true,
+      "featured": true,
+      "pieces": 4
+    },
+    {
+      "id": "churros-big-choco",
+      "categoryId": "churros",
+      "name": {
+        "fr": "Churros Big Choco",
+        "ar": "شوروس بيغ شوكو",
+        "en": "Big choco churros"
+      },
+      "desc": {
+        "fr": "6 pièces",
+        "ar": "6 قطع",
+        "en": "6 pieces"
+      },
+      "price": 650,
+      "image": "/media/churros-box-sauces.jpg",
+      "tags": [],
+      "available": true,
+      "featured": false,
+      "pieces": 6
+    },
+    {
+      "id": "churros-big-family",
+      "categoryId": "churros",
+      "name": {
+        "fr": "Churros Big Family",
+        "ar": "شوروس بيغ فاميلي",
+        "en": "Big family churros"
+      },
+      "desc": {
+        "fr": "12 pièces + 3 sauces",
+        "ar": "12 قطعة + 3 صلصات",
+        "en": "12 pieces + 3 sauces"
+      },
+      "price": 1000,
+      "image": "/media/box-mona-lisa.jpg",
+      "tags": ["share"],
+      "available": true,
+      "featured": true,
+      "pieces": 12
+    },
+    {
+      "id": "churros-ice-cream",
+      "categoryId": "churros",
+      "name": {
+        "fr": "Ice Cream Churros",
+        "ar": "شوروس بالمثلجات",
+        "en": "Ice cream churros"
+      },
+      "desc": {
+        "fr": "2 pièces",
+        "ar": "2 قطع",
+        "en": "2 pieces"
+      },
+      "price": 350,
+      "image": "/media/ice-cream-churros.jpg",
+      "tags": [],
+      "available": true,
+      "featured": true,
+      "pieces": 2
+    },
+    {
+      "id": "churros-caramello",
+      "categoryId": "churros",
+      "name": {
+        "fr": "Churros Caramello",
+        "ar": "شوروس كاراميلو",
+        "en": "Caramello churros"
+      },
+      "desc": {
+        "fr": "4 pièces",
+        "ar": "4 قطع",
+        "en": "4 pieces"
+      },
+      "price": 400,
+      "image": "/media/churros-loaded.jpg",
+      "tags": [],
+      "available": true,
+      "featured": false,
+      "pieces": 4
+    },
+    {
+      "id": "churros-kids",
+      "categoryId": "churros",
+      "name": {
+        "fr": "Churros Kids",
+        "ar": "شوروس للأطفال",
+        "en": "Kids churros"
+      },
+      "desc": {
+        "fr": "1 pièce",
+        "ar": "قطعة واحدة",
+        "en": "1 piece"
+      },
+      "price": 100,
+      "image": "/media/churros-kids.jpg",
+      "tags": ["kids"],
+      "available": true,
+      "featured": false,
+      "pieces": 1
+    },
+    {
+      "id": "cornetto",
+      "categoryId": "ice-cream",
+      "name": {
+        "fr": "Cornet",
+        "ar": "كورنيه",
+        "en": "Cone"
+      },
+      "desc": {
+        "fr": "",
+        "ar": "",
+        "en": ""
+      },
+      "price": 100,
+      "image": "/media/ice-cream-cone.jpg",
+      "tags": [],
+      "available": true,
+      "featured": false
+    },
+    {
+      "id": "ice-cream-cup",
+      "categoryId": "ice-cream",
+      "name": {
+        "fr": "Coupe de glace",
+        "ar": "كوب مثلجات",
+        "en": "Ice cream cup"
+      },
+      "desc": {
+        "fr": "",
+        "ar": "",
+        "en": ""
+      },
+      "price": 250,
+      "image": null,
+      "tags": [],
+      "available": true,
+      "featured": false
+    },
+    {
+      "id": "topping-chocolat",
+      "categoryId": "toppings",
+      "name": {
+        "fr": "Chocolat",
+        "ar": "شوكولاتة",
+        "en": "Chocolate"
+      },
+      "desc": {
+        "fr": "",
+        "ar": "",
+        "en": ""
+      },
+      "price": 100,
+      "image": null,
+      "tags": [],
+      "available": true,
+      "featured": false
+    },
+    {
+      "id": "topping-caramel",
+      "categoryId": "toppings",
+      "name": {
+        "fr": "Caramel",
+        "ar": "كاراميل",
+        "en": "Caramel"
+      },
+      "desc": {
+        "fr": "",
+        "ar": "",
+        "en": ""
+      },
+      "price": 100,
+      "image": null,
+      "tags": [],
+      "available": true,
+      "featured": false
+    },
+    {
+      "id": "topping-noisette",
+      "categoryId": "toppings",
+      "name": {
+        "fr": "Noisette",
+        "ar": "بندق",
+        "en": "Hazelnut"
+      },
+      "desc": {
+        "fr": "",
+        "ar": "",
+        "en": ""
+      },
+      "price": 100,
+      "image": null,
+      "tags": [],
+      "available": true,
+      "featured": false
+    },
+    {
+      "id": "topping-fraise",
+      "categoryId": "toppings",
+      "name": {
+        "fr": "Fraise",
+        "ar": "فراولة",
+        "en": "Strawberry"
+      },
+      "desc": {
+        "fr": "",
+        "ar": "",
+        "en": ""
+      },
+      "price": 100,
+      "image": null,
+      "tags": [],
+      "available": true,
+      "featured": false
+    },
+    {
+      "id": "topping-pistache",
+      "categoryId": "toppings",
+      "name": {
+        "fr": "Pistache",
+        "ar": "فستق",
+        "en": "Pistachio"
+      },
+      "desc": {
+        "fr": "",
+        "ar": "",
+        "en": ""
+      },
+      "price": 100,
+      "image": null,
+      "tags": [],
+      "available": true,
+      "featured": false
+    },
+    {
+      "id": "brownies-nutella",
+      "categoryId": "brownies",
+      "name": {
+        "fr": "Brownies Nutella",
+        "ar": "براونيز نوتيلا",
+        "en": "Nutella brownies"
+      },
+      "desc": {
+        "fr": "",
+        "ar": "",
+        "en": ""
+      },
+      "price": 350,
+      "image": null,
+      "tags": [],
+      "available": true,
+      "featured": false
+    },
+    {
+      "id": "brownies-lotus",
+      "categoryId": "brownies",
+      "name": {
+        "fr": "Brownies Lotus",
+        "ar": "براونيز لوتس",
+        "en": "Lotus brownies"
+      },
+      "desc": {
+        "fr": "",
+        "ar": "",
+        "en": ""
+      },
+      "price": 400,
+      "image": null,
+      "tags": [],
+      "available": true,
+      "featured": false
+    },
+    {
+      "id": "brownies-oreo",
+      "categoryId": "brownies",
+      "name": {
+        "fr": "Brownies Oreo",
+        "ar": "براونيز أوريو",
+        "en": "Oreo brownies"
+      },
+      "desc": {
+        "fr": "",
+        "ar": "",
+        "en": ""
+      },
+      "price": 400,
+      "image": null,
+      "tags": [],
+      "available": true,
+      "featured": false
+    },
+    {
+      "id": "brownies-bueno",
+      "categoryId": "brownies",
+      "name": {
+        "fr": "Brownies Bueno",
+        "ar": "براونيز بوينو",
+        "en": "Bueno brownies"
+      },
+      "desc": {
+        "fr": "",
+        "ar": "",
+        "en": ""
+      },
+      "price": 400,
+      "image": null,
+      "tags": [],
+      "available": true,
+      "featured": false
+    },
+    {
+      "id": "brownies-dubai",
+      "categoryId": "brownies",
+      "name": {
+        "fr": "Brownies Dubai",
+        "ar": "براونيز دبي",
+        "en": "Dubai brownies"
+      },
+      "desc": {
+        "fr": "",
+        "ar": "",
+        "en": ""
+      },
+      "price": 450,
+      "image": null,
+      "tags": [],
+      "available": true,
+      "featured": false
+    },
+    {
+      "id": "mojito",
+      "categoryId": "drinks",
+      "name": {
+        "fr": "Mojito",
+        "ar": "موهيتو",
+        "en": "Mojito"
+      },
+      "desc": {
+        "fr": "",
+        "ar": "",
+        "en": ""
+      },
+      "price": 300,
+      "image": "/media/mojito.jpg",
+      "tags": [],
+      "available": true,
+      "featured": false
+    },
+    {
+      "id": "orange-juice",
+      "categoryId": "drinks",
+      "name": {
+        "fr": "Jus d'orange",
+        "ar": "عصير برتقال",
+        "en": "Orange juice"
+      },
+      "desc": {
+        "fr": "",
+        "ar": "",
+        "en": ""
+      },
+      "price": 300,
+      "image": "/media/orange-juice.jpg",
+      "tags": [],
+      "available": true,
+      "featured": false
+    },
+    {
+      "id": "cocktail",
+      "categoryId": "drinks",
+      "name": {
+        "fr": "Cocktail",
+        "ar": "كوكتيل",
+        "en": "Cocktail"
+      },
+      "desc": {
+        "fr": "",
+        "ar": "",
+        "en": ""
+      },
+      "price": 300,
+      "image": null,
+      "tags": [],
+      "available": true,
+      "featured": false
+    },
+    {
+      "id": "season-juice",
+      "categoryId": "drinks",
+      "name": {
+        "fr": "Jus de saison",
+        "ar": "عصير الموسم",
+        "en": "Seasonal juice"
+      },
+      "desc": {
+        "fr": "",
+        "ar": "",
+        "en": ""
+      },
+      "price": 300,
+      "image": "/media/season-juice.jpg",
+      "tags": [],
+      "available": true,
+      "featured": false
+    },
+    {
+      "id": "espresso",
+      "categoryId": "drinks",
+      "name": {
+        "fr": "Café expresso",
+        "ar": "قهوة إسبريسو",
+        "en": "Espresso"
+      },
+      "desc": {
+        "fr": "",
+        "ar": "",
+        "en": ""
+      },
+      "price": 100,
+      "image": null,
+      "tags": ["hot"],
+      "available": true,
+      "featured": false
+    },
+    {
+      "id": "americano",
+      "categoryId": "drinks",
+      "name": {
+        "fr": "Café américano",
+        "ar": "قهوة أمريكانو",
+        "en": "Americano"
+      },
+      "desc": {
+        "fr": "",
+        "ar": "",
+        "en": ""
+      },
+      "price": 100,
+      "image": null,
+      "tags": ["hot"],
+      "available": true,
+      "featured": false
+    },
+    {
+      "id": "red-tea",
+      "categoryId": "drinks",
+      "name": {
+        "fr": "Thé rouge",
+        "ar": "شاي أحمر",
+        "en": "Red tea"
+      },
+      "desc": {
+        "fr": "",
+        "ar": "",
+        "en": ""
+      },
+      "price": 50,
+      "image": null,
+      "tags": ["hot"],
+      "available": true,
+      "featured": false
+    },
+    {
+      "id": "cappuccino",
+      "categoryId": "drinks",
+      "name": {
+        "fr": "Cappuccino",
+        "ar": "كابوتشينو",
+        "en": "Cappuccino"
+      },
+      "desc": {
+        "fr": "",
+        "ar": "",
+        "en": ""
+      },
+      "price": 250,
+      "image": null,
+      "tags": ["hot"],
+      "available": true,
+      "featured": false
+    },
+    {
+      "id": "hot-chocolate",
+      "categoryId": "drinks",
+      "name": {
+        "fr": "Chocolat chaud",
+        "ar": "شوكولاتة ساخنة",
+        "en": "Hot chocolate"
+      },
+      "desc": {
+        "fr": "",
+        "ar": "",
+        "en": ""
+      },
+      "price": 350,
+      "image": null,
+      "tags": ["hot"],
+      "available": true,
+      "featured": false
+    },
+    {
+      "id": "iced-coffee",
+      "categoryId": "drinks",
+      "name": {
+        "fr": "Café glacé",
+        "ar": "قهوة مثلجة",
+        "en": "Iced coffee"
+      },
+      "desc": {
+        "fr": "",
+        "ar": "",
+        "en": ""
+      },
+      "price": 300,
+      "image": "/media/iced-coffee.jpg",
+      "tags": ["iced"],
+      "available": true,
+      "featured": false
+    },
+    {
+      "id": "iced-tea",
+      "categoryId": "drinks",
+      "name": {
+        "fr": "Thé glacé",
+        "ar": "شاي مثلج",
+        "en": "Iced tea"
+      },
+      "desc": {
+        "fr": "",
+        "ar": "",
+        "en": ""
+      },
+      "price": 300,
+      "image": null,
+      "tags": ["iced"],
+      "available": true,
+      "featured": false
+    },
+    {
+      "id": "iced-latte",
+      "categoryId": "drinks",
+      "name": {
+        "fr": "Latte glacé",
+        "ar": "لاتيه مثلج",
+        "en": "Iced latte"
+      },
+      "desc": {
+        "fr": "",
+        "ar": "",
+        "en": ""
+      },
+      "price": 300,
+      "image": "/media/iced-latte.jpg",
+      "tags": ["iced"],
+      "available": true,
+      "featured": false
+    },
+    {
+      "id": "frappuccino",
+      "categoryId": "drinks",
+      "name": {
+        "fr": "Frappuccino",
+        "ar": "فرابوتشينو",
+        "en": "Frappuccino"
+      },
+      "desc": {
+        "fr": "",
+        "ar": "",
+        "en": ""
+      },
+      "price": 300,
+      "image": "/media/frappuccino.jpg",
+      "tags": ["iced"],
+      "available": true,
+      "featured": false
+    },
+    {
+      "id": "canette",
+      "categoryId": "extras",
+      "name": {
+        "fr": "Canette",
+        "ar": "مشروب غازي (علبة)",
+        "en": "Soft drink can"
+      },
+      "desc": {
+        "fr": "",
+        "ar": "",
+        "en": ""
+      },
+      "price": 100,
+      "image": null,
+      "tags": [],
+      "available": true,
+      "featured": false
+    },
+    {
+      "id": "water",
+      "categoryId": "extras",
+      "name": {
+        "fr": "Eau minérale",
+        "ar": "ماء معدني",
+        "en": "Mineral water"
+      },
+      "desc": {
+        "fr": "",
+        "ar": "",
+        "en": ""
+      },
+      "price": 50,
+      "image": null,
+      "tags": [],
+      "available": true,
+      "featured": false
+    }
+  ],
+  "boxTemplates": [
+    {
+      "id": "box-6",
+      "name": {
+        "fr": "Box de 6",
+        "ar": "علبة 6",
+        "en": "Box of 6"
+      },
+      "size": 6,
+      "price": 650,
+      "allowedCategories": ["churros", "toppings"],
+      "image": "/media/churros-box-sauces.jpg"
+    },
+    {
+      "id": "box-12",
+      "name": {
+        "fr": "Box de 12",
+        "ar": "علبة 12",
+        "en": "Box of 12"
+      },
+      "size": 12,
+      "price": 1000,
+      "allowedCategories": ["churros", "toppings"],
+      "image": "/media/box-mona-lisa.jpg"
+    }
+  ],
+  "orders": [],
+  "reservations": [],
+  "deliveryZones": [
+    {
+      "id": "placeholder",
+      "name": {
+        "fr": "Sétif centre (exemple)",
+        "ar": "وسط سطيف (مثال)",
+        "en": "Sétif centre (example)"
+      },
+      "fee": 300,
+      "minOrder": 1000
+    }
+  ],
+  "hours": {
+    "weekly": [
+      {
+        "day": 0,
+        "open": "10:00",
+        "close": "22:00",
+        "closed": false
+      },
+      {
+        "day": 1,
+        "open": "10:00",
+        "close": "22:00",
+        "closed": false
+      },
+      {
+        "day": 2,
+        "open": "10:00",
+        "close": "22:00",
+        "closed": false
+      },
+      {
+        "day": 3,
+        "open": "10:00",
+        "close": "22:00",
+        "closed": false
+      },
+      {
+        "day": 4,
+        "open": "10:00",
+        "close": "22:00",
+        "closed": false
+      },
+      {
+        "day": 5,
+        "open": "10:00",
+        "close": "22:00",
+        "closed": false
+      },
+      {
+        "day": 6,
+        "open": "10:00",
+        "close": "22:00",
+        "closed": false
+      }
+    ],
+    "exceptions": [],
+    "slotCapacity": 20
+  },
+  "content": {
+    "hero": {
+      "fr": "Croustillant, fondant, à volonté",
+      "ar": "مقرمش، ذايب، بلا حدود",
+      "en": "Crispy, melting, endless"
+    },
+    "ticker": [
+      {
+        "fr": "Croustillant",
+        "ar": "مقرمش",
+        "en": "Crispy"
+      },
+      {
+        "fr": "Fondant",
+        "ar": "ذايب",
+        "en": "Melting"
+      },
+      {
+        "fr": "À volonté",
+        "ar": "بلا حدود",
+        "en": "Endless"
+      }
+    ],
+    "promo": null,
+    "banners": [
+      {
+        "id": "announcement",
+        "text": {
+          "fr": "Churros chauds au Park Mall Sétif, 2ème étage",
+          "ar": "شوروس سخون في بارك مول سطيف، الطابق الثاني",
+          "en": "Hot churros at Park Mall Sétif, 2nd floor"
+        },
+        "visible": true
+      }
+    ]
+  },
+  "settings": {
+    "contact": {
+      "phone": "+213553376081"
+    },
+    "socials": {
+      "instagram": "https://www.instagram.com/churros_setif/"
+    },
+    "whatsapp": null,
+    "locales": ["fr", "ar", "en"]
+  }
+}

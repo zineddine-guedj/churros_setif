@@ -1,0 +1,235 @@
+{
+  "meta": {
+    "description": "Churros croustillants, glace fondante et chocolat à volonté au Park Mall Sétif."
+  },
+  "nav": {
+    "label": "Navigation principale",
+    "menu": "Menu",
+    "boxes": "Boxes",
+    "reservation": "Réservation",
+    "events": "Événements",
+    "language": "Langue",
+    "home": "Accueil"
+  },
+  "box": {
+    "open": "Ouvrir ma box, {count} sur {size} churros",
+    "title": "Ma box",
+    "empty": "Ta box est vide. Choisis tes churros dans le menu.",
+    "count": "{count} sur {size} churros",
+    "close": "Fermer",
+    "browse": "Voir le menu",
+    "total": "Total",
+    "checkout": "Commander"
+  },
+  "home": {
+    "title": "Croustillant, fondant, à volonté",
+    "intro": "Churros chauds, glace fondante et chocolat au Park Mall Sétif.",
+    "order": "Commander une box",
+    "reserve": "Réserver une table"
+  },
+  "footer": {
+    "find": "Nous trouver",
+    "follow": "Instagram"
+  },
+  "landing": {
+    "badge": "À volonté",
+    "story": {
+      "label": "Nos trois promesses",
+      "crisp": {
+        "title": "Croustillant",
+        "body": "Frits à la commande, sucrés dehors, moelleux dedans.",
+        "stat": "façons de les prendre"
+      },
+      "melt": {
+        "title": "Fondant",
+        "body": "De la glace italienne, avec deux churros plantés dedans.",
+        "stat": "DA les churros glacés"
+      },
+      "endless": {
+        "title": "À volonté",
+        "body": "Chocolat, caramel, noisette, fraise, pistache. Trempe autant que tu veux.",
+        "stat": "sauces au choix"
+      }
+    },
+    "signature": {
+      "title": "Les préférés de la maison",
+      "add": "Ajouter à ma box",
+      "full": "Ne rentre pas dans ta box",
+      "pieces": "{n, plural, one {# pièce} other {# pièces}}"
+    },
+    "steps": {
+      "title": "Comment ça marche",
+      "choose": {
+        "title": "Choisis",
+        "body": "Compose ta box avec les churros que tu aimes."
+      },
+      "order": {
+        "title": "Commande ou réserve",
+        "body": "Envoie ta box, ou réserve une table pour venir manger sur place."
+      },
+      "enjoy": {
+        "title": "Régale-toi",
+        "body": "Au 2ème étage du Park Mall, ou à la maison."
+      }
+    },
+    "social": {
+      "title": "Goûté, photographié, approuvé",
+      "reviews": "Avis clients",
+      "sample": "Exemple d'avis, à remplacer par un vrai avis client"
+    },
+    "events": {
+      "title": "Un anniversaire ? Une équipe à régaler ?",
+      "body": "On prépare les churros pour tout le monde.",
+      "cta": "Organiser un événement"
+    },
+    "find": {
+      "title": "Viens nous voir",
+      "hours": "Horaires",
+      "hoursNote": "Horaires d'exemple, à confirmer",
+      "daily": "Tous les jours",
+      "delivery": "Livraison",
+      "deliveryNote": "Zones de livraison à confirmer",
+      "call": "Appeler",
+      "whatsapp": "Écrire sur WhatsApp"
+    }
+  },
+  "builder": {
+    "title": "Compose ta box",
+    "body": "Choisis la taille, puis remplis-la.",
+    "size": "Taille de la box",
+    "slots": "{count} sur {size} churros",
+    "add": "Ajouter {name}",
+    "remove": "Retirer {name}",
+    "total": "Total",
+    "cta": "Continuer ma commande",
+    "extras": "Sauces et glaces"
+  },
+  "menu": {
+    "title": "Le menu",
+    "categories": "Catégories",
+    "soldOut": "Épuisé",
+    "add": "Ajouter à ma box",
+    "addNamed": "Ajouter {name} à ma box",
+    "view": "Affichage",
+    "list": "Liste",
+    "grid": "Grille",
+    "photos": "Photos",
+    "textSize": "Taille du texte",
+    "sizes": {
+      "s": "Normal",
+      "m": "Grand",
+      "l": "Très grand"
+    },
+    "print": "Imprimer",
+    "priceNote": "Prix relevés en 2025, à confirmer en boutique.",
+    "tags": {
+      "hot": "Chaud",
+      "iced": "Glacé",
+      "share": "À partager",
+      "kids": "Enfants"
+    }
+  },
+  "checkout": {
+    "title": "Finaliser ma commande",
+    "empty": "Ajoute au moins un produit pour commander.",
+    "type": "Comment veux-tu la recevoir ?",
+    "pickup": "Retrait en boutique",
+    "delivery": "Livraison",
+    "zone": "Zone de livraison",
+    "zoneOption": "{name}, {fee}",
+    "minOrder": "Commande minimum pour cette zone : {min}. Il manque {missing}.",
+    "noZones": "La livraison n'est pas disponible pour le moment.",
+    "slot": "Créneau",
+    "noSlots": "Aucun créneau disponible cette semaine.",
+    "name": "Nom",
+    "phone": "Téléphone",
+    "phoneHint": "Par exemple 0553 12 34 56",
+    "address": "Adresse de livraison",
+    "errors": {
+      "name": "Indique ton nom.",
+      "phone": "Entre un numéro de mobile algérien valide, commençant par 05, 06 ou 07.",
+      "address": "Indique l'adresse de livraison.",
+      "slot": "Choisis un créneau.",
+      "zone": "Choisis une zone de livraison.",
+      "save": "La commande n'a pas pu être enregistrée sur cet appareil. Vérifie que le stockage du navigateur est autorisé."
+    },
+    "review": "Vérifier ma commande",
+    "summary": "Récapitulatif",
+    "subtotal": "Sous-total",
+    "fee": "Livraison",
+    "total": "Total",
+    "edit": "Modifier",
+    "send": "Envoyer via WhatsApp",
+    "noNumber": "Démo : le numéro WhatsApp de la boutique n'est pas encore configuré, WhatsApp te laissera choisir le destinataire.",
+    "cod": "Paiement à la réception.",
+    "sent": "Commande enregistrée",
+    "sentBody": "Envoie le message dans WhatsApp pour que la boutique la reçoive.",
+    "reopen": "Rouvrir WhatsApp",
+    "message": {
+      "hello": "Bonjour Churros Sétif, je voudrais commander :"
+    }
+  },
+  "reservation": {
+    "title": "Réserver",
+    "intro": "Choisis ta date, on s'occupe du chocolat.",
+    "types": {
+      "label": "Type de réservation",
+      "table": "Une table",
+      "event": "Un événement"
+    },
+    "steps": {
+      "label": "Étapes de la réservation",
+      "date": "Date",
+      "time": "Heure",
+      "guests": "Personnes",
+      "contact": "Coordonnées",
+      "done": "Confirmation"
+    },
+    "dateTitle": "Quel jour ?",
+    "timeTitle": "À quelle heure ?",
+    "guestsTitle": "Vous serez combien ?",
+    "eventTitle": "Parle-nous de ton événement",
+    "contactTitle": "Comment te joindre ?",
+    "noTimes": "Plus aucun créneau ce jour-là. Choisis une autre date.",
+    "party": "Nombre de personnes",
+    "seats": "{n, plural, one {# place disponible} other {# places disponibles}} à cette heure.",
+    "fewer": "Une personne de moins",
+    "more": "Une personne de plus",
+    "bigGroup": "Plus de monde ? Fais une demande d'événement.",
+    "occasion": "Occasion",
+    "occasionHint": "Anniversaire, fête d'entreprise…",
+    "headcount": "Nombre d'invités",
+    "budget": "Budget en DA (facultatif)",
+    "notes": "Remarques (facultatif)",
+    "name": "Nom",
+    "phone": "Téléphone",
+    "phoneHint": "Par exemple 0553 12 34 56",
+    "next": "Continuer",
+    "back": "Retour",
+    "submitTable": "Réserver la table",
+    "submitEvent": "Envoyer ma demande",
+    "errors": {
+      "date": "Choisis une date.",
+      "time": "Choisis une heure.",
+      "party": "Indique un nombre entier de personnes, au moins 1.",
+      "occasion": "Indique l'occasion.",
+      "budget": "Entre le budget en chiffres, ou laisse vide.",
+      "name": "Indique ton nom.",
+      "phone": "Entre un numéro de mobile algérien valide, commençant par 05, 06 ou 07.",
+      "taken": "Ce créneau vient de se remplir. Choisis une autre heure.",
+      "save": "La réservation n'a pas pu être enregistrée sur cet appareil. Vérifie que le stockage du navigateur est autorisé.",
+      "full": "{n, plural, one {Il ne reste qu'une place} other {Il ne reste que # places}} à cette heure. Réduis le nombre ou fais une demande d'événement."
+    },
+    "doneTable": "Demande de table enregistrée",
+    "doneEvent": "Demande d'événement enregistrée",
+    "doneBody": "Confirme-la sur WhatsApp. La table ou l'événement n'est garanti qu'après la réponse de la boutique.",
+    "guestCount": "{n, plural, one {# personne} other {# personnes}}",
+    "calendar": "Ajouter au calendrier",
+    "whatsapp": "Confirmer sur WhatsApp",
+    "noNumber": "Démo : le numéro WhatsApp de la boutique n'est pas encore configuré, WhatsApp te laissera choisir le destinataire.",
+    "again": "Faire une autre réservation",
+    "hello": "Bonjour Churros Sétif, je voudrais réserver :",
+    "date": "Date",
+    "time": "Heure"
+  }
+}

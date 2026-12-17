@@ -1,0 +1,155 @@
+@import "tailwindcss";
+@import "../../styles/tokens.css";
+
+/* Expose the tokens as utilities (bg-brand, text-text, font-display, ...). Values stay in tokens.css. */
+@theme reference inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentcolor;
+  --color-page: var(--color-page);
+  --color-surface: var(--color-surface);
+  --color-brand: var(--color-brand);
+  --color-on-brand: var(--color-on-brand);
+  --color-accent: var(--color-accent);
+  --color-on-accent: var(--color-on-accent);
+  --color-text: var(--color-text);
+  --color-text-muted: var(--color-text-muted);
+  --color-price: var(--color-price);
+  --color-inverse: var(--color-inverse);
+  --color-on-inverse: var(--color-on-inverse);
+  --color-on-inverse-accent: var(--color-on-inverse-accent);
+  --color-border: var(--color-border);
+  --color-focus: var(--color-focus);
+  --color-error: var(--color-error);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --text-xs: var(--text-xs);
+  --text-sm: var(--text-sm);
+  --text-base: var(--text-base);
+  --text-lg: var(--text-lg);
+  --text-xl: var(--text-xl);
+  --text-2xl: var(--text-2xl);
+  --text-3xl: var(--text-3xl);
+  --text-hero: var(--text-hero);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+}
+
+@layer base {
+  body {
+    background: var(--color-page);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    line-height: var(--leading-body);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: var(--leading-display);
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+}
+
+/* Intro and hero motion. Everything is visible without it. */
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .intro {
+    animation: intro-out 900ms var(--ease-brand) 1100ms forwards;
+  }
+  .intro-star {
+    animation: intro-spin 1100ms var(--ease-brand) both;
+  }
+  .mask-line > span {
+    animation: line-up var(--duration-reveal) var(--ease-brand) both;
+    animation-delay: calc(var(--i) * var(--stagger));
+  }
+  .badge-spin {
+    animation: spin 24s linear infinite;
+  }
+  .reviews-track {
+    animation: slide 40s linear infinite;
+  }
+  .reviews-track:hover {
+    animation-play-state: paused;
+  }
+  .draw {
+    stroke-dasharray: 1;
+    animation: draw linear both;
+    animation-timeline: view();
+    animation-range: entry 30% cover 50%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    display: none;
+  }
+}
+@keyframes intro-out {
+  to {
+    transform: translateY(-130%);
+  }
+}
+@keyframes intro-spin {
+  from {
+    transform: rotate(-120deg) scale(0.4);
+    opacity: 0;
+  }
+}
+@keyframes line-up {
+  from {
+    transform: translateY(110%);
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes slide {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media print {
+  .site-chrome {
+    display: none !important;
+  }
+  body {
+    background: transparent;
+  }
+}
+
+.reservation-calendar.rdp-root {
+  --rdp-accent-color: var(--color-accent);
+  --rdp-accent-background-color: var(--color-surface);
+  --rdp-today-color: var(--color-text);
+  --rdp-day-height: var(--tap-target);
+  --rdp-day-width: min(var(--tap-target), calc((100vw - 6.5rem) / 7));
+  --rdp-day_button-height: var(--rdp-day-height);
+  --rdp-day_button-width: var(--rdp-day-width);
+}
+.reservation-calendar .rdp-selected .rdp-day_button {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}

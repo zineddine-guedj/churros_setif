@@ -1,0 +1,235 @@
+{
+  "meta": {
+    "description": "Crispy churros, soft-serve and endless chocolate at Park Mall Sétif."
+  },
+  "nav": {
+    "label": "Main navigation",
+    "menu": "Menu",
+    "boxes": "Boxes",
+    "reservation": "Reservations",
+    "events": "Events",
+    "language": "Language",
+    "home": "Home"
+  },
+  "box": {
+    "open": "Open my box, {count} of {size} churros",
+    "title": "My box",
+    "empty": "Your box is empty. Pick your churros from the menu.",
+    "count": "{count} of {size} churros",
+    "close": "Close",
+    "browse": "See the menu",
+    "total": "Total",
+    "checkout": "Order"
+  },
+  "home": {
+    "title": "Crispy, melting, endless",
+    "intro": "Hot churros, soft-serve and chocolate at Park Mall Sétif.",
+    "order": "Order a box",
+    "reserve": "Book a table"
+  },
+  "footer": {
+    "find": "Find us",
+    "follow": "Instagram"
+  },
+  "landing": {
+    "badge": "Endless",
+    "story": {
+      "label": "Our three promises",
+      "crisp": {
+        "title": "Crispy",
+        "body": "Fried to order, sugared outside, soft inside.",
+        "stat": "ways to have them"
+      },
+      "melt": {
+        "title": "Melting",
+        "body": "Soft-serve ice cream with two churros stuck right in.",
+        "stat": "DA for ice cream churros"
+      },
+      "endless": {
+        "title": "Endless",
+        "body": "Chocolate, caramel, hazelnut, strawberry, pistachio. Dip as much as you like.",
+        "stat": "sauces to pick from"
+      }
+    },
+    "signature": {
+      "title": "House favourites",
+      "add": "Add to my box",
+      "full": "Won't fit in your box",
+      "pieces": "{n, plural, one {# piece} other {# pieces}}"
+    },
+    "steps": {
+      "title": "How it works",
+      "choose": {
+        "title": "Choose",
+        "body": "Fill a box with the churros you love."
+      },
+      "order": {
+        "title": "Order or book",
+        "body": "Send your box, or book a table and eat with us."
+      },
+      "enjoy": {
+        "title": "Enjoy",
+        "body": "On the 2nd floor of Park Mall, or at home."
+      }
+    },
+    "social": {
+      "title": "Tasted, photographed, approved",
+      "reviews": "Customer reviews",
+      "sample": "Sample review, to be replaced with a real one"
+    },
+    "events": {
+      "title": "A birthday? A team to feed?",
+      "body": "We'll make churros for everyone.",
+      "cta": "Plan an event"
+    },
+    "find": {
+      "title": "Come see us",
+      "hours": "Opening hours",
+      "hoursNote": "Sample hours, to be confirmed",
+      "daily": "Every day",
+      "delivery": "Delivery",
+      "deliveryNote": "Delivery zones to be confirmed",
+      "call": "Call",
+      "whatsapp": "Message on WhatsApp"
+    }
+  },
+  "builder": {
+    "title": "Build your box",
+    "body": "Pick a size, then fill it.",
+    "size": "Box size",
+    "slots": "{count} of {size} churros",
+    "add": "Add {name}",
+    "remove": "Remove {name}",
+    "total": "Total",
+    "cta": "Continue my order",
+    "extras": "Sauces and ice cream"
+  },
+  "menu": {
+    "title": "The menu",
+    "categories": "Categories",
+    "soldOut": "Sold out",
+    "add": "Add to my box",
+    "addNamed": "Add {name} to my box",
+    "view": "View",
+    "list": "List",
+    "grid": "Grid",
+    "photos": "Photos",
+    "textSize": "Text size",
+    "sizes": {
+      "s": "Normal",
+      "m": "Large",
+      "l": "Extra large"
+    },
+    "print": "Print",
+    "priceNote": "Prices recorded in 2025, to be confirmed in store.",
+    "tags": {
+      "hot": "Hot",
+      "iced": "Iced",
+      "share": "To share",
+      "kids": "Kids"
+    }
+  },
+  "checkout": {
+    "title": "Complete my order",
+    "empty": "Add at least one item to order.",
+    "type": "How do you want it?",
+    "pickup": "Pick up in store",
+    "delivery": "Delivery",
+    "zone": "Delivery zone",
+    "zoneOption": "{name}, {fee}",
+    "minOrder": "Minimum order for this zone: {min}. You need {missing} more.",
+    "noZones": "Delivery isn't available right now.",
+    "slot": "Time slot",
+    "noSlots": "No time slots available this week.",
+    "name": "Name",
+    "phone": "Phone",
+    "phoneHint": "For example 0553 12 34 56",
+    "address": "Delivery address",
+    "errors": {
+      "name": "Enter your name.",
+      "phone": "Enter a valid Algerian mobile number, starting with 05, 06 or 07.",
+      "address": "Enter the delivery address.",
+      "slot": "Pick a time slot.",
+      "zone": "Pick a delivery zone.",
+      "save": "The order couldn't be saved on this device. Check that browser storage is allowed."
+    },
+    "review": "Review my order",
+    "summary": "Summary",
+    "subtotal": "Subtotal",
+    "fee": "Delivery",
+    "total": "Total",
+    "edit": "Edit",
+    "send": "Send via WhatsApp",
+    "noNumber": "Demo: the shop's WhatsApp number isn't set up yet, so WhatsApp will ask you who to send it to.",
+    "cod": "Pay on receipt.",
+    "sent": "Order saved",
+    "sentBody": "Send the message in WhatsApp so the shop receives it.",
+    "reopen": "Open WhatsApp again",
+    "message": {
+      "hello": "Hello Churros Sétif, I'd like to order:"
+    }
+  },
+  "reservation": {
+    "title": "Book",
+    "intro": "Pick a date, we'll handle the chocolate.",
+    "types": {
+      "label": "Booking type",
+      "table": "A table",
+      "event": "An event"
+    },
+    "steps": {
+      "label": "Booking steps",
+      "date": "Date",
+      "time": "Time",
+      "guests": "Guests",
+      "contact": "Details",
+      "done": "Confirmation"
+    },
+    "dateTitle": "Which day?",
+    "timeTitle": "What time?",
+    "guestsTitle": "How many of you?",
+    "eventTitle": "Tell us about your event",
+    "contactTitle": "How do we reach you?",
+    "noTimes": "No times left that day. Pick another date.",
+    "party": "Number of guests",
+    "seats": "{n, plural, one {# seat free} other {# seats free}} at this time.",
+    "fewer": "One guest fewer",
+    "more": "One guest more",
+    "bigGroup": "Bigger group? Send an event request.",
+    "occasion": "Occasion",
+    "occasionHint": "Birthday, company party…",
+    "headcount": "Number of guests",
+    "budget": "Budget in DA (optional)",
+    "notes": "Notes (optional)",
+    "name": "Name",
+    "phone": "Phone",
+    "phoneHint": "For example 0553 12 34 56",
+    "next": "Continue",
+    "back": "Back",
+    "submitTable": "Book the table",
+    "submitEvent": "Send my request",
+    "errors": {
+      "date": "Pick a date.",
+      "time": "Pick a time.",
+      "party": "Enter a whole number of guests, at least 1.",
+      "occasion": "Tell us the occasion.",
+      "budget": "Enter the budget in digits, or leave it empty.",
+      "name": "Enter your name.",
+      "phone": "Enter a valid Algerian mobile number, starting with 05, 06 or 07.",
+      "taken": "That time has just filled up. Pick another one.",
+      "save": "The booking couldn't be saved on this device. Check that browser storage is allowed.",
+      "full": "{n, plural, one {Only # seat is} other {Only # seats are}} left at this time. Lower the number or send an event request."
+    },
+    "doneTable": "Table request saved",
+    "doneEvent": "Event request saved",
+    "doneBody": "Confirm it on WhatsApp. The table or event is only guaranteed once the shop replies.",
+    "guestCount": "{n, plural, one {# guest} other {# guests}}",
+    "calendar": "Add to calendar",
+    "whatsapp": "Confirm on WhatsApp",
+    "noNumber": "Demo: the shop's WhatsApp number isn't set up yet, so WhatsApp will ask you who to send it to.",
+    "again": "Make another booking",
+    "hello": "Hello Churros Sétif, I'd like to book:",
+    "date": "Date",
+    "time": "Time"
+  }
+}

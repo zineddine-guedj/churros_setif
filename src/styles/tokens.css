@@ -1,0 +1,90 @@
+/*
+ * Churros Sétif design tokens. Colors, type, spacing and motion live here only.
+ *
+ * PROVISIONAL COLORS: orange and brown were sampled from a 150px compressed
+ * Instagram avatar. Re-sample from the client's original logo file, edit the
+ * "palette" block, then run: node scripts/check-contrast.mjs
+ */
+:root {
+  /* palette */
+  --palette-orange: #f2a848; /* logo heart */
+  --palette-brown: #7a3c26; /* logo lettering */
+  --palette-cocoa: #35170d; /* derived: ink, ticker band, text on orange */
+  --palette-dough: #fce6c4; /* derived: light tint of the orange */
+  --palette-white: #ffffff; /* logo ground, box interior */
+  --palette-error: #a4261d; /* derived: form errors */
+
+  /* roles: components use these, never --palette-* */
+  --color-page: var(--palette-white);
+  --color-surface: var(--palette-dough);
+  --color-brand: var(--palette-orange);
+  --color-on-brand: var(--palette-cocoa); /* ink-on-brand. White on orange fails AA */
+  --color-accent: var(--palette-brown);
+  --color-on-accent: var(--palette-white);
+  --color-text: var(--palette-cocoa);
+  --color-text-muted: var(--palette-brown);
+  --color-price: var(--palette-cocoa);
+  --color-inverse: var(--palette-cocoa);
+  --color-on-inverse: var(--palette-white);
+  --color-on-inverse-accent: var(--palette-orange);
+  --color-border: var(--palette-brown);
+  --color-focus: var(--palette-brown);
+  --color-error: var(--palette-error);
+
+  /* typefaces (loaded with next/font in src/app/[locale]/layout.tsx) */
+  --font-display: var(--font-unbounded), system-ui, sans-serif;
+  --font-body: var(--font-figtree), system-ui, sans-serif;
+
+  /* type scale */
+  --text-xs: 0.875rem;
+  --text-sm: 1rem;
+  --text-base: 1.125rem;
+  --text-lg: 1.375rem;
+  --text-xl: 1.75rem;
+  --text-2xl: clamp(2rem, 1.5rem + 2.2vw, 3rem);
+  --text-3xl: clamp(2.5rem, 1.5rem + 4.5vw, 4.75rem);
+  --text-hero: clamp(2.75rem, 1rem + 8vw, 8rem);
+  --leading-display: 1.05;
+  --leading-body: 1.6;
+
+  /* spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+  --space-section: clamp(4rem, 2rem + 8vw, 9rem);
+
+  /* shape */
+  --radius-sm: 0.5rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.75rem;
+  --radius-pill: 999px;
+  --tap-target: 2.75rem;
+
+  /* motion */
+  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 200ms;
+  --duration-reveal: 750ms;
+  --stagger: 70ms;
+}
+
+:root:lang(ar),
+[lang="ar"] {
+  --font-display: var(--font-baloo), system-ui, sans-serif;
+  --font-body: var(--font-plex-arabic), system-ui, sans-serif;
+  --leading-display: 1.35;
+  --leading-body: 1.8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-reveal: 0ms;
+    --stagger: 0ms;
+  }
+}
