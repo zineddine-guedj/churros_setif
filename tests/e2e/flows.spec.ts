@@ -101,6 +101,14 @@ test.describe("public site", () => {
     await expect(page.getByRole("button", { name: "Relancer les animations" })).toBeVisible();
   });
 
+  test("a pack too big for the box switches to the next box size", async ({ page }) => {
+    await page.goto("/fr/menu");
+    await page.getByRole("button", { name: /Churros Big Family/ }).click();
+    await expect
+      .poll(() => page.evaluate(() => localStorage.getItem("churros:v1:box")))
+      .toMatch(/"size":12.*"churros-big-family":12|"churros-big-family":12.*"size":12/);
+  });
+
   test("on a phone, the menu opens on tap and closes after choosing a page", async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto("/fr");

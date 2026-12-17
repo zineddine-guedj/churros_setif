@@ -113,10 +113,80 @@ References: [brand notes](assets/brand-raw/instagram-notes.md) · [images](asset
 - [ ] 6.6 Lighthouse mobile: Performance ≥ 90, Accessibility ≥ 95, SEO ≥ 95; LCP < 2.5 s; hero video ≤ 1.5 MB (Performance 93–96, Accessibility 100, SEO 100; LCP 2.6–3.1 s locally, still over target. No hero video yet.)
 - [x] 6.7 Reduced-motion run: no scroll-jacking, all content readable
 - [x] 6.8 Grep check: no color literals outside the brand files
-- [ ] 6.9 Deploy a preview to Vercel or Netlify (needs the client's OK on using their photos) — on hold until approved
+- [ ] 6.9 Deploy a preview to Vercel or Netlify (needs the client's OK on using their photos) — photos approved 17 Dec 2026, ready to do
 - [x] 6.10 Write walkthrough notes for the client
 
 **Done when:** all checks pass and there's a link to show the client.
+
+## Milestone 7: UI review (17 Dec 2026)
+
+Review of every page at 1440 px and 375 px, in French and Arabic, against current restaurant and food-ordering sites. Ordered by priority inside each group.
+
+### Bugs to fix first
+
+- [x] 7.1 Hero title is cut off on phones in French: "Croustillant," loses 19 to 39 px at 360 to 414 px wide (EN and AR fit). Lower the hero font size on small screens or let the word shrink to fit
+- [x] 7.2 French punctuation wraps onto a new line ("? Une équipe à régaler"). Use a narrow no-break space before `?`, `!`, `:` and `;` in `fr.json`
+- [x] 7.3 Churros Big Family (12 pieces) can't be added to a 6 box, and the button just says "Ne rentre pas dans ta box". Offer to switch to a 12 box in one tap
+- [x] 7.4 Footer links on phones read in a jumbled order (Menu, Réservation, Finaliser ma commande, Boxes…) and "Finaliser ma commande" wraps. Group them in columns that read top to bottom
+- [x] 7.5 The footer slogan asks for Baloo Bhaijaan at weight 400, but only 700 is loaded. Set it to 700
+
+### Header and navigation
+
+- [ ] 7.6 Highlight the current page in the menu bar and the phone menu (none is marked today)
+- [ ] 7.7 Make the header sticky, shrinking to a slimmer bar with a white background once the page scrolls. On the long menu page there's no way back to navigation
+- [ ] 7.8 Nav labels are 14 px caps next to an 80 px logo and look faint; go a size up and to semibold
+- [ ] 7.9 Phone menu: dim the page behind it, close it on a tap outside, and stop the page scrolling while it's open
+- [ ] 7.10 Since the 0/6 counter is gone, show a small count on the "Commander" button when the box has churros in it
+- [ ] 7.11 Arabic header shows "CHURROS SÉTIF" in Latin caps. Use the Arabic name or keep just the logo
+
+### Menu page
+
+- [ ] 7.12 The toolbar (Liste, Grille, Photos, Taille du texte, Imprimer) looks like developer controls and takes three rows on phones. Keep one list/grid switch, and move text size and print into a small "Options" menu or drop them
+- [ ] 7.13 "Photos" uses the same filled style as the selected view, so it's unclear what is on. Make it a switch
+- [ ] 7.14 Two dark tones fight: the selected category is cocoa, the buttons are brown. Use one
+- [ ] 7.15 Cards are uneven: some have photos, most don't, and heights vary. Use a compact row layout for categories without photos (sauces, brownies, drinks) and keep photo cards for churros and ice cream
+- [ ] 7.16 Most items have no description. Add one short line each (what's in it, size)
+- [ ] 7.17 Brownies and drinks have no add button while sauces do. Either make them orderable or add a line saying they're served in the shop
+- [ ] 7.18 Sticky category bar: add a shadow once it sticks, and scroll the active category into view on phones
+
+### Home page
+
+- [ ] 7.19 The home page repeats the whole box builder (7 cards plus the box), which makes it very long. Replace it with a short teaser (box illustration, 3 favourites, a button to /boxes)
+- [ ] 7.20 Story chapters on desktop leave a wide empty gap between text and photo, and the stat labels (14 px) are tiny beside the 48 px numbers. Make the photo larger and the labels bigger
+- [ ] 7.21 "Comment ça marche" connector lines show as broken dashes between the steps. Draw one clean line or remove them
+- [ ] 7.22 Reviews are dashed boxes saying "Exemple d'avis, à remplacer", which looks unfinished in a demo. Hide the section until there are real reviews
+- [ ] 7.23 "Viens nous voir": replace the delivery placeholder circle with a map image linking to Google Maps, a "Itinéraire" button, and an "Ouvert maintenant / Fermé" label
+- [ ] 7.24 "Les préférés de la maison" scrolls sideways with no hint on desktop. Add previous/next arrows
+- [ ] 7.25 Hero buttons are small next to the headline. Make them larger
+- [ ] 7.26 Product names use Unbounded in the home carousel and Figtree on the menu. Use Figtree semibold everywhere for product names
+
+### Boxes page
+
+- [ ] 7.27 On phones the box sits above seven cards, so you can't see it fill while adding. Add a bar fixed to the bottom of the screen: "3/6 · 750 DA · Continuer"
+- [ ] 7.28 "Sauces et glaces" are plain list rows under the photo cards. Style them as small cards or chips to match
+- [ ] 7.29 The checkout block shows "Ajoute au moins un produit" with a big empty gap while the box is empty. Hide it until there's something in the box
+
+### Reservation page
+
+- [ ] 7.30 In event mode the page still says "Réserver" and "Personnes". Use "Organiser un événement" and "Invités"
+- [ ] 7.31 Unavailable days are only slightly lighter than available ones. Make the difference clearer, and give the selected day a filled style
+
+### Typography
+
+- [ ] 7.32 The menu page alone uses 5 body sizes and 4 weights. Settle on 14 / 16 / 18 / 22 px and two weights (400, 600)
+- [ ] 7.33 Unbounded is very wide: keep it for headings 28 px and up only, never for labels, numbers or product names
+- [ ] 7.34 Spaced caps appear in the header, footer and phone menu at different sizes and spacings. Use one style
+
+### Missing basics of a modern site
+
+- [ ] 7.35 Favicon and phone home-screen icon (the site has none)
+- [ ] 7.36 Link preview image and text, so links shared on WhatsApp and Instagram show a photo and the name
+- [ ] 7.37 Google business data (address, hours, phone, menu link) in the page, so the shop shows up properly in search
+- [ ] 7.38 `sitemap.xml`, `robots.txt` and language alternates for each page
+- [ ] 7.39 A branded "page not found" page
+- [ ] 7.40 A short confirmation when adding from the menu ("Ajouté à ta box", with a link to it)
+
+**Done when:** every item above is fixed or dropped on purpose, and the screenshot review at 360, 768 and 1440 px shows no clipped text.
 
 ## Waiting on the client
 
@@ -129,7 +199,7 @@ These don't block development. Use labelled placeholders until they arrive.
 - [ ] Whether they take reservations and events, plus capacity
 - [ ] Current menu and prices (captured prices are from 2025), including tiramisu, cheesecake, cookies, milkshake
 - [ ] Whether waffles and bubble tea are still sold
-- [ ] Permission to use their Instagram photos
+- [x] Permission to use their Instagram photos (given 17 Dec 2026)
 - [ ] A landscape hero photo or video, and a photo of the chocolate fountain
 - [ ] Permission to quote any named customer as a testimonial
 

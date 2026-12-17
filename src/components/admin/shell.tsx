@@ -36,7 +36,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
     <div className="min-h-dvh lg:grid lg:grid-cols-[15rem_1fr]">
       <aside className="bg-inverse p-3 text-on-inverse lg:p-4">
         <div className="lg:sticky lg:top-4">
-          <p className="px-4 font-display text-base">{brand.name}</p>
+          <p className="px-4 font-display text-base font-bold">{brand.name}</p>
           <p className="px-4 text-xs text-on-inverse-accent">Démo, rôle : {demoLogin.role}</p>
           <nav aria-label="Gestion" className="mt-3">
             <ul className="flex gap-1 overflow-x-auto lg:flex-col">

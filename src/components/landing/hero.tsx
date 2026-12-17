@@ -70,7 +70,7 @@ export function Hero() {
         <div className="hero-glow absolute -mt-48 size-96 rounded-full opacity-0 blur-3xl [margin-inline-start:-12rem] bg-brand mix-blend-soft-light" />
       </div>
       <div className="w-full px-6 pb-16 pt-40 lg:px-12 lg:pb-24">
-        <h1 key={title} className="max-w-[14ch] text-hero">
+        <h1 key={title} className="max-w-[14ch] text-hero hyphens-auto">
           {title.split(/(?<=[,،])\s*/).map((line, i) => (
             <span key={i} className="mask-line block overflow-hidden pb-[0.08em]">
               <span className="block" style={{ "--i": i } as React.CSSProperties}>

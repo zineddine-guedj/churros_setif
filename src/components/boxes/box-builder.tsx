@@ -6,9 +6,7 @@ import { brand, type Locale } from "@/brand/brand.config";
 import { ButtonLink } from "@/components/ui/button";
 import { useOrderableProducts } from "@/data/repo";
 import { formatPrice } from "@/lib/format";
-import { boxTotal, churroCount, useBox } from "@/store/box";
-
-const sizes = [6, 12, 24];
+import { addPackFitting, BOX_SIZES, boxTotal, churroCount, fitSize, useBox } from "@/store/box";
 
 /** Shared by the landing teaser and, in milestone 3, the /boxes page. */
 export function BoxBuilder({ withExtras = false }: { withExtras?: boolean }) {
@@ -36,7 +34,7 @@ export function BoxBuilder({ withExtras = false }: { withExtras?: boolean }) {
         <fieldset className="text-center">
           <legend className="mx-auto text-sm font-semibold">{t("size")}</legend>
           <div className="mx-auto mt-2 flex w-fit gap-1 rounded-full border border-border/20 bg-page p-1">
-            {sizes.map((size) => (
+            {BOX_SIZES.map((size) => (
               <button
                 key={size}
                 type="button"
@@ -55,7 +53,9 @@ export function BoxBuilder({ withExtras = false }: { withExtras?: boolean }) {
           aria-hidden
           className={`mt-6 rounded-lg bg-brand p-3 shadow-xl ${count === box.size ? "box-full" : ""}`}
         >
-          <p className="pb-3 pt-1 text-center font-display text-lg text-on-brand">{brand.name}</p>
+          <p className="pb-3 pt-1 text-center font-display text-lg font-bold text-on-brand">
+            {brand.name}
+          </p>
           <div
             className={`grid gap-2 rounded-md bg-page p-3 ${rows === 3 ? "grid-cols-8" : "grid-cols-6"}`}
           >
@@ -127,8 +127,8 @@ export function BoxBuilder({ withExtras = false }: { withExtras?: boolean }) {
                       type="button"
                       className={step}
                       aria-label={t("add", { name })}
-                      disabled={count + p.pieces! > box.size}
-                      onClick={() => box.addPack(p.id, p.pieces!)}
+                      disabled={!fitSize(count, p.pieces!, box.size)}
+                      onClick={() => addPackFitting(p.id, p.pieces!)}
                     >
                       +
                     </button>

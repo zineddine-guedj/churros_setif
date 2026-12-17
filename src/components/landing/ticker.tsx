@@ -47,7 +47,7 @@ export function Ticker() {
         {[0, 1].map((half) => (
           <div key={half} className="flex">
             {repeated.map((item, i) => (
-              <span key={i} className="flex items-center gap-8 pe-8 font-display text-lg">
+              <span key={i} className="flex items-center gap-8 pe-8 font-display text-lg font-bold">
                 <bdi>{item[locale]}</bdi>
                 <Star className="size-5 text-brand" />
               </span>

@@ -34,7 +34,7 @@
     "find": "Find us",
     "follow": "Instagram",
     "links": "Site links",
-    "order": "Complete my order",
+    "order": "My order",
     "home": "Home",
     "pause": "Pause animations",
     "play": "Play animations",
@@ -64,7 +64,8 @@
       "title": "House favourites",
       "add": "Add to my box",
       "full": "Won't fit in your box",
-      "pieces": "{n, plural, one {# piece} other {# pieces}}"
+      "pieces": "{n, plural, one {# piece} other {# pieces}}",
+      "addBigger": "Add, in a box of {size}"
     },
     "steps": {
       "title": "How it works",
@@ -138,7 +139,8 @@
       "iced": "Iced",
       "share": "To share",
       "kids": "Kids"
-    }
+    },
+    "addBigger": "Add, in a box of {size}"
   },
   "checkout": {
     "title": "Complete my order",

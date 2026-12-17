@@ -39,6 +39,22 @@ async function settle(page: Page) {
   });
 }
 
+test.describe("hero headline is never cut off", () => {
+  for (const locale of locales)
+    for (const width of [360, 375, 414])
+      test(`${locale} ${width}`, async ({ page }) => {
+        await page.setViewportSize({ width, height: 800 });
+        await page.goto(`/${locale}`);
+        await settle(page);
+        const cut = await page.evaluate(() =>
+          [...document.querySelectorAll("h1 .mask-line")].map(
+            (line) => line.firstElementChild!.scrollWidth - line.clientWidth,
+          ),
+        );
+        expect(Math.max(...cut)).toBeLessThanOrEqual(0);
+      });
+});
+
 test.describe("screenshots, without horizontal overflow", () => {
   for (const locale of locales)
     for (const width of widths)

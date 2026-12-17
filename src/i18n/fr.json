@@ -34,7 +34,7 @@
     "find": "Nous trouver",
     "follow": "Instagram",
     "links": "Liens du site",
-    "order": "Finaliser ma commande",
+    "order": "Ma commande",
     "home": "Accueil",
     "pause": "Mettre les animations en pause",
     "play": "Relancer les animations",
@@ -64,7 +64,8 @@
       "title": "Les préférés de la maison",
       "add": "Ajouter à ma box",
       "full": "Ne rentre pas dans ta box",
-      "pieces": "{n, plural, one {# pièce} other {# pièces}}"
+      "pieces": "{n, plural, one {# pièce} other {# pièces}}",
+      "addBigger": "Ajouter, en box de {size}"
     },
     "steps": {
       "title": "Comment ça marche",
@@ -87,7 +88,7 @@
       "sample": "Exemple d'avis, à remplacer par un vrai avis client"
     },
     "events": {
-      "title": "Un anniversaire ? Une équipe à régaler ?",
+      "title": "Un anniversaire ? Une équipe à régaler ?",
       "body": "On prépare les churros pour tout le monde.",
       "cta": "Organiser un événement"
     },
@@ -120,7 +121,7 @@
     "categories": "Catégories",
     "soldOut": "Épuisé",
     "add": "Ajouter à ma box",
-    "addNamed": "Ajouter à ma box : {name}",
+    "addNamed": "Ajouter à ma box : {name}",
     "view": "Affichage",
     "list": "Liste",
     "grid": "Grille",
@@ -138,17 +139,18 @@
       "iced": "Glacé",
       "share": "À partager",
       "kids": "Enfants"
-    }
+    },
+    "addBigger": "Ajouter, en box de {size}"
   },
   "checkout": {
     "title": "Finaliser ma commande",
     "empty": "Ajoute au moins un produit pour commander.",
-    "type": "Comment veux-tu la recevoir ?",
+    "type": "Comment veux-tu la recevoir ?",
     "pickup": "Retrait en boutique",
     "delivery": "Livraison",
     "zone": "Zone de livraison",
     "zoneOption": "{name}, {fee}",
-    "minOrder": "Commande minimum pour cette zone : {min}. Il manque {missing}.",
+    "minOrder": "Commande minimum pour cette zone : {min}. Il manque {missing}.",
     "noZones": "La livraison n'est pas disponible pour le moment.",
     "slot": "Créneau",
     "noSlots": "Aucun créneau disponible cette semaine.",
@@ -171,13 +173,13 @@
     "total": "Total",
     "edit": "Modifier",
     "send": "Envoyer via WhatsApp",
-    "noNumber": "Démo : le numéro WhatsApp de la boutique n'est pas encore configuré, WhatsApp te laissera choisir le destinataire.",
+    "noNumber": "Démo : le numéro WhatsApp de la boutique n'est pas encore configuré, WhatsApp te laissera choisir le destinataire.",
     "cod": "Paiement à la réception.",
     "sent": "Commande enregistrée",
     "sentBody": "Envoie le message dans WhatsApp pour que la boutique la reçoive.",
     "reopen": "Rouvrir WhatsApp",
     "message": {
-      "hello": "Bonjour Churros Sétif, je voudrais commander :"
+      "hello": "Bonjour Churros Sétif, je voudrais commander :"
     },
     "paused": "Les commandes et les réservations sont en pause pour le moment. Appelle-nous ou repasse plus tard."
   },
@@ -197,17 +199,17 @@
       "contact": "Coordonnées",
       "done": "Confirmation"
     },
-    "dateTitle": "Quel jour ?",
-    "timeTitle": "À quelle heure ?",
-    "guestsTitle": "Vous serez combien ?",
+    "dateTitle": "Quel jour ?",
+    "timeTitle": "À quelle heure ?",
+    "guestsTitle": "Vous serez combien ?",
     "eventTitle": "Parle-nous de ton événement",
-    "contactTitle": "Comment te joindre ?",
+    "contactTitle": "Comment te joindre ?",
     "noTimes": "Plus aucun créneau ce jour-là. Choisis une autre date.",
     "party": "Nombre de personnes",
     "seats": "{n, plural, one {# place disponible} other {# places disponibles}} à cette heure.",
     "fewer": "Une personne de moins",
     "more": "Une personne de plus",
-    "bigGroup": "Plus de monde ? Fais une demande d'événement.",
+    "bigGroup": "Plus de monde ? Fais une demande d'événement.",
     "occasion": "Occasion",
     "occasionHint": "Anniversaire, fête d'entreprise…",
     "headcount": "Nombre d'invités",
@@ -238,9 +240,9 @@
     "guestCount": "{n, plural, one {# personne} other {# personnes}}",
     "calendar": "Ajouter au calendrier",
     "whatsapp": "Confirmer sur WhatsApp",
-    "noNumber": "Démo : le numéro WhatsApp de la boutique n'est pas encore configuré, WhatsApp te laissera choisir le destinataire.",
+    "noNumber": "Démo : le numéro WhatsApp de la boutique n'est pas encore configuré, WhatsApp te laissera choisir le destinataire.",
     "again": "Faire une autre réservation",
-    "hello": "Bonjour Churros Sétif, je voudrais réserver :",
+    "hello": "Bonjour Churros Sétif, je voudrais réserver :",
     "date": "Date",
     "time": "Heure",
     "paused": "Les commandes et les réservations sont en pause pour le moment. Appelle-nous ou repasse plus tard.",

@@ -29,6 +29,25 @@ const dec = (q: Quantities, id: string) => {
 
 export const churroCount = (s: Pick<BoxState, "churros">) => sum(s.churros);
 
+export const BOX_SIZES = [6, 12, 24] as const;
+
+/** The box size that fits `pieces` more churros: the current one if possible, else the next bigger one. */
+export function fitSize(count: number, pieces: number, current: number) {
+  return BOX_SIZES.find((size) => size >= current && count + pieces <= size);
+}
+
+/** Adds a pack, switching to a bigger box first if it would not fit in the current one. */
+export function addPackFitting(id: string, pieces: number) {
+  const s = useBox.getState();
+  const size = fitSize(churroCount(s), pieces, s.size);
+  if (!size) return false;
+  s.setSize(size);
+  return s.addPack(id, pieces);
+}
+
+/** The box size a pack would need, or undefined when even the biggest box is too small. */
+export const useFitSize = (pieces = 0) => useBox((s) => fitSize(churroCount(s), pieces, s.size));
+
 export function boxTotal(s: Pick<BoxState, "churros" | "extras">, products: Product[]) {
   const byId = new Map(products.map((p) => [p.id, p]));
   let total = 0;

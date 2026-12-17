@@ -11,7 +11,7 @@ import { Card } from "@/components/ui/card";
 import { useOrderableProducts } from "@/data/repo";
 import type { Product } from "@/data/types";
 import { formatPrice } from "@/lib/format";
-import { churroCount, useBox } from "@/store/box";
+import { addPackFitting, useBox, useFitSize } from "@/store/box";
 
 function ProductCard({ product }: { product: Product }) {
   const t = useTranslations("landing.signature");
@@ -21,8 +21,8 @@ function ProductCard({ product }: { product: Product }) {
   const ry = useSpring(useMotionValue(0), { stiffness: 200, damping: 20 });
   const x = useSpring(useMotionValue(0), { stiffness: 200, damping: 20 });
   const y = useSpring(useMotionValue(0), { stiffness: 200, damping: 20 });
-  const fits = useBox((s) => churroCount(s) + (product.pieces ?? 0) <= s.size);
-  const addPack = useBox((s) => s.addPack);
+  const size = useFitSize(product.pieces);
+  const current = useBox((s) => s.size);
 
   const move = (e: React.PointerEvent<HTMLElement>) => {
     if (reduced || e.pointerType !== "mouse") return;
@@ -66,8 +66,8 @@ function ProductCard({ product }: { product: Product }) {
               </p>
             </div>
             {product.pieces && (
-              <Button disabled={!fits} onClick={() => addPack(product.id, product.pieces!)}>
-                {fits ? t("add") : t("full")}
+              <Button disabled={!size} onClick={() => addPackFitting(product.id, product.pieces!)}>
+                {!size ? t("full") : size !== current ? t("addBigger", { size }) : t("add")}
               </Button>
             )}
           </div>

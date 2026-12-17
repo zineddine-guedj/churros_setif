@@ -14,7 +14,7 @@ export function Steps() {
             <div className="flex items-center">
               <span className="relative grid size-16 shrink-0 place-items-center text-on-brand">
                 <Star className="absolute inset-0 size-full text-brand" />
-                <span className="relative font-display">{i + 1}</span>
+                <span className="relative font-display font-bold">{i + 1}</span>
               </span>
               {i < steps.length - 1 && (
                 <svg

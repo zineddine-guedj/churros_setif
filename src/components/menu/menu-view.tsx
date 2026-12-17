@@ -10,7 +10,7 @@ import { Card } from "@/components/ui/card";
 import { useSiteData } from "@/data/repo";
 import type { Product } from "@/data/types";
 import { formatPrice } from "@/lib/format";
-import { churroCount, useBox } from "@/store/box";
+import { addPackFitting, useBox, useFitSize } from "@/store/box";
 
 const tagIcons = { hot: "♨", iced: "❄", share: "♥", kids: "☺" };
 const zooms = { s: 1, m: 1.15, l: 1.3 };
@@ -19,17 +19,19 @@ type Size = keyof typeof zooms;
 function AddToBox({ product }: { product: Product }) {
   const t = useTranslations("menu");
   const locale = useLocale() as Locale;
-  const fits = useBox((s) => churroCount(s) + (product.pieces ?? 0) <= s.size);
-  const addPack = useBox((s) => s.addPack);
+  const size = useFitSize(product.pieces);
+  const current = useBox((s) => s.size);
   const addExtra = useBox((s) => s.addExtra);
   return (
     <Button
       className="self-start text-sm print:hidden"
-      disabled={!fits}
-      aria-label={t("addNamed", { name: product.name[locale] })}
-      onClick={() => (product.pieces ? addPack(product.id, product.pieces) : addExtra(product.id))}
+      disabled={!size}
+      aria-label={`${t("addNamed", { name: product.name[locale] })}${size && size !== current ? `, ${t("addBigger", { size })}` : ""}`}
+      onClick={() =>
+        product.pieces ? addPackFitting(product.id, product.pieces) : addExtra(product.id)
+      }
     >
-      {t("add")}
+      {size && size !== current ? t("addBigger", { size }) : t("add")}
     </Button>
   );
 }

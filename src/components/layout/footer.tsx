@@ -36,32 +36,56 @@ export function Footer() {
               aria-label={t("footer.links")}
               className="grid grid-cols-2 gap-x-10 text-base sm:grid-cols-3 lg:gap-x-16"
             >
-              <Link className={link} href="/menu">
-                {t("nav.menu")}
-              </Link>
-              <Link className={link} href="/reservation">
-                {t("nav.reservation")}
-              </Link>
-              <Link className={link} href="/boxes#order">
-                {t("footer.order")}
-              </Link>
-              <Link className={link} href="/boxes">
-                {t("nav.boxes")}
-              </Link>
-              <Link className={link} href="/reservation?type=event#events">
-                {t("nav.events")}
-              </Link>
-              <FooterPhone className={link} />
-              <Link className={link} href="/">
-                {t("footer.home")}
-              </Link>
+              <ul>
+                <li>
+                  <Link className={link} href="/">
+                    {t("footer.home")}
+                  </Link>
+                </li>
+                <li>
+                  <Link className={link} href="/menu">
+                    {t("nav.menu")}
+                  </Link>
+                </li>
+                <li>
+                  <Link className={link} href="/boxes">
+                    {t("nav.boxes")}
+                  </Link>
+                </li>
+              </ul>
+              <ul>
+                <li>
+                  <Link className={link} href="/boxes#order">
+                    {t("footer.order")}
+                  </Link>
+                </li>
+                <li>
+                  <Link className={link} href="/reservation">
+                    {t("nav.reservation")}
+                  </Link>
+                </li>
+                <li>
+                  <Link className={link} href="/reservation?type=event#events">
+                    {t("nav.events")}
+                  </Link>
+                </li>
+              </ul>
+              <ul className="max-sm:col-span-2">
+                <li>
+                  <FooterPhone className={link} />
+                </li>
+              </ul>
             </nav>
           </div>
           <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-brand pt-8">
             <p className="text-xs uppercase tracking-[0.18em] text-on-inverse-accent rtl:tracking-normal">
               © {new Date().getFullYear()} {brand.name}
             </p>
-            <p lang="ar" dir="rtl" className="font-display text-base text-on-inverse-accent">
+            <p
+              lang="ar"
+              dir="rtl"
+              className="font-display text-base font-bold text-on-inverse-accent"
+            >
               {slogan.text}
             </p>
             <div className="flex flex-wrap items-center gap-3 md:ms-auto">

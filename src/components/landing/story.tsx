@@ -104,7 +104,7 @@ export function Story() {
               <h2 className="text-3xl">{t(`${key}.title`)}</h2>
               <p className="mt-4 max-w-[40ch] text-lg">{t(`${key}.body`)}</p>
               <p className="mt-6 flex items-baseline gap-3">
-                <span data-count={stat} className="font-display text-3xl tabular-nums">
+                <span data-count={stat} className="font-display text-3xl font-bold tabular-nums">
                   {stat}
                 </span>
                 <span className="text-sm font-semibold">{t(`${key}.stat`)}</span>

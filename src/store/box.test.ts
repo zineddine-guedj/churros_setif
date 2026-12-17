@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { churroCount, useBox } from "./box";
+import { churroCount, fitSize, useBox } from "./box";
 
 const box = () => useBox.getState();
 const addChurros = (n: number) => {
@@ -50,5 +50,22 @@ describe("box store", () => {
     addChurros(8);
     expect(box().setSize(6)).toBe(false);
     expect(box().size).toBe(12);
+  });
+});
+
+describe("fitSize", () => {
+  it("keeps the current size when the pack fits", () => {
+    expect(fitSize(0, 3, 6)).toBe(6);
+    expect(fitSize(3, 3, 6)).toBe(6);
+  });
+  it("picks the smallest bigger box when the pack does not fit", () => {
+    expect(fitSize(0, 12, 6)).toBe(12);
+    expect(fitSize(6, 12, 12)).toBe(24);
+  });
+  it("never shrinks the box", () => {
+    expect(fitSize(0, 1, 24)).toBe(24);
+  });
+  it("returns undefined when no box is big enough", () => {
+    expect(fitSize(20, 6, 24)).toBeUndefined();
   });
 });
