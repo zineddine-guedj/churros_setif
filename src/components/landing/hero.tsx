@@ -83,12 +83,8 @@ export function Hero() {
           <ButtonLink href="/boxes" variant="brand">
             {t("home.order")}
           </ButtonLink>
-          <ButtonLink
-            href="/reservation"
-            variant="outline"
-            className="!border-current !text-on-inverse"
-          >
-            {t("home.reserve")}
+          <ButtonLink href="/menu" variant="outline" className="!border-current !text-on-inverse">
+            {t("home.menu")}
           </ButtonLink>
         </div>
       </div>

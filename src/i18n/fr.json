@@ -28,7 +28,7 @@
     "title": "Croustillant, fondant, à volonté",
     "intro": "Churros chauds, glace fondante et chocolat au Park Mall Sétif.",
     "order": "Commander une box",
-    "reserve": "Réserver une table"
+    "menu": "Voir le menu"
   },
   "footer": {
     "find": "Nous trouver",
@@ -97,11 +97,15 @@
       "hours": "Horaires",
       "hoursNote": "Horaires d'exemple, à confirmer",
       "daily": "Tous les jours",
-      "delivery": "Livraison",
-      "deliveryNote": "Sétif",
       "call": "Appeler",
       "whatsapp": "Écrire sur WhatsApp",
-      "closed": "Fermé"
+      "closed": "Fermé",
+      "map": "Carte : Park Mall Sétif",
+      "directions": "Itinéraire",
+      "openUntil": "Ouvert, jusqu'à {time}",
+      "opensAt": "Fermé, ouvre à {time}",
+      "closedToday": "Fermé pour aujourd'hui",
+      "deliveryArea": "Livraison partout à Sétif"
     }
   },
   "builder": {
@@ -126,14 +130,6 @@
     "list": "Liste",
     "grid": "Grille",
     "photos": "Photos",
-    "textSize": "Taille du texte",
-    "sizes": {
-      "s": "Normal",
-      "m": "Grand",
-      "l": "Très grand"
-    },
-    "print": "Imprimer",
-    "priceNote": "Prix relevés en 2025, à confirmer en boutique.",
     "tags": {
       "hot": "Chaud",
       "iced": "Glacé",

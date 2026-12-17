@@ -20,6 +20,7 @@ const adminSections = [
 ];
 
 test.beforeEach(async ({ page }) => {
+  await page.route(/google\.com\/maps/, (route) => route.abort());
   await page.clock.setFixedTime(new Date(2026, 11, 17, 12, 0));
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.addInitScript(() => sessionStorage.setItem("churros:admin-session", "1"));

@@ -28,7 +28,7 @@
     "title": "Crispy, melting, endless",
     "intro": "Hot churros, soft-serve and chocolate at Park Mall Sétif.",
     "order": "Order a box",
-    "reserve": "Book a table"
+    "menu": "See the menu"
   },
   "footer": {
     "find": "Find us",
@@ -97,11 +97,15 @@
       "hours": "Opening hours",
       "hoursNote": "Sample hours, to be confirmed",
       "daily": "Every day",
-      "delivery": "Delivery",
-      "deliveryNote": "Sétif",
       "call": "Call",
       "whatsapp": "Message on WhatsApp",
-      "closed": "Closed"
+      "closed": "Closed",
+      "map": "Map: Park Mall Sétif",
+      "directions": "Directions",
+      "openUntil": "Open until {time}",
+      "opensAt": "Closed, opens at {time}",
+      "closedToday": "Closed for today",
+      "deliveryArea": "Delivery across Sétif"
     }
   },
   "builder": {
@@ -126,14 +130,6 @@
     "list": "List",
     "grid": "Grid",
     "photos": "Photos",
-    "textSize": "Text size",
-    "sizes": {
-      "s": "Normal",
-      "m": "Large",
-      "l": "Extra large"
-    },
-    "print": "Print",
-    "priceNote": "Prices recorded in 2025, to be confirmed in store.",
     "tags": {
       "hot": "Hot",
       "iced": "Iced",

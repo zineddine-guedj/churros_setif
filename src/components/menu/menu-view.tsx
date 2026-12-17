@@ -13,8 +13,36 @@ import { formatPrice } from "@/lib/format";
 import { addPackFitting, useBox, useFitSize } from "@/store/box";
 
 const tagIcons = { hot: "♨", iced: "❄", share: "♥", kids: "☺" };
-const zooms = { s: 1, m: 1.15, l: 1.3 };
-type Size = keyof typeof zooms;
+const icon = {
+  "aria-hidden": true,
+  viewBox: "0 0 24 24",
+  className: "size-5",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 2,
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
+} as const;
+const ListIcon = () => (
+  <svg {...icon} className={`${icon.className} rtl:-scale-x-100`}>
+    <path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" />
+  </svg>
+);
+const GridIcon = () => (
+  <svg {...icon}>
+    <rect x="4" y="4" width="6.5" height="6.5" rx="1.5" />
+    <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5" />
+    <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5" />
+    <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5" />
+  </svg>
+);
+const PhotoIcon = () => (
+  <svg {...icon}>
+    <rect x="3" y="4.5" width="18" height="15" rx="3" />
+    <circle cx="9" cy="10" r="1.75" />
+    <path d="m21 16-5-5-9 8.5" />
+  </svg>
+);
 
 function AddToBox({ product }: { product: Product }) {
   const t = useTranslations("menu");
@@ -106,7 +134,6 @@ export function MenuView() {
   const products = useSiteData("products");
   const [grid, setGrid] = useState(false);
   const [photos, setPhotos] = useState(true);
-  const [size, setSize] = useState<Size>("s");
   const [active, setActive] = useState<string>();
 
   const sections = (categories ?? [])
@@ -147,80 +174,75 @@ export function MenuView() {
     bar.scrollBy({ left: c.left + c.width / 2 - (b.left + b.width / 2) });
   }, [active]);
 
-  const control =
-    "min-h-[var(--tap-target)] rounded-full border-2 border-border px-4 text-sm font-semibold aria-pressed:bg-accent aria-pressed:text-on-accent";
+  const iconButton =
+    "grid size-[var(--tap-target)] place-items-center rounded-full transition-colors hover:bg-surface aria-pressed:bg-accent aria-pressed:text-on-accent";
 
   return (
     <div className="pb-[var(--space-section)]">
       <header className="px-6 pb-6 pt-12 lg:px-12">
         <h1 className="text-2xl">{t("title")}</h1>
-        <p className="mt-3 text-sm text-text-muted">{t("priceNote")}</p>
-        <div className="mt-6 flex flex-wrap gap-2 print:hidden">
-          <div role="group" aria-label={t("view")} className="flex gap-2">
+        <div className="mt-6 flex flex-wrap items-center gap-2 print:hidden">
+          <div
+            role="group"
+            aria-label={t("view")}
+            className="flex gap-1 rounded-full border-2 border-border p-1"
+          >
             <button
               type="button"
-              className={control}
+              className={iconButton}
+              aria-label={t("list")}
+              title={t("list")}
               aria-pressed={!grid}
               onClick={() => setGrid(false)}
             >
-              {t("list")}
+              <ListIcon />
             </button>
             <button
               type="button"
-              className={control}
+              className={iconButton}
+              aria-label={t("grid")}
+              title={t("grid")}
               aria-pressed={grid}
               onClick={() => setGrid(true)}
             >
-              {t("grid")}
+              <GridIcon />
             </button>
           </div>
           <button
             type="button"
-            className={control}
+            className={`${iconButton} border-2 border-border`}
+            aria-label={t("photos")}
+            title={t("photos")}
             aria-pressed={photos}
             onClick={() => setPhotos(!photos)}
           >
-            {t("photos")}
-          </button>
-          <label className="flex items-center gap-2 text-sm font-semibold">
-            {t("textSize")}
-            <select
-              value={size}
-              onChange={(e) => setSize(e.target.value as Size)}
-              className="min-h-[var(--tap-target)] rounded-full border-2 border-border bg-page px-3"
-            >
-              {(Object.keys(zooms) as Size[]).map((s) => (
-                <option key={s} value={s}>
-                  {t(`sizes.${s}`)}
-                </option>
-              ))}
-            </select>
-          </label>
-          <button type="button" className={control} onClick={() => window.print()}>
-            {t("print")}
+            <PhotoIcon />
           </button>
         </div>
       </header>
       <nav
         aria-label={t("categories")}
-        className="sticky top-0 z-20 border-b border-border bg-page print:hidden"
+        className="sticky top-0 z-20 border-b border-border/15 bg-page print:hidden"
       >
-        <ul className="flex gap-2 overflow-x-auto px-6 py-2 lg:px-12">
-          {sections.map(({ category }) => (
-            <li key={category.id}>
+        <ul className="flex gap-2 overflow-x-auto px-6 py-3 [mask-image:linear-gradient(to_right,black_calc(100%-3rem),transparent)] [scrollbar-width:none] lg:px-12 rtl:[mask-image:linear-gradient(to_left,black_calc(100%-3rem),transparent)]">
+          {sections.map(({ category, items }) => (
+            <li key={category.id} className="last:pe-10">
               <a
                 href={`#${category.id}`}
                 data-chip={category.id}
                 aria-current={active === category.id ? "true" : undefined}
-                className="flex min-h-[var(--tap-target)] items-center whitespace-nowrap rounded-full bg-surface px-4 text-sm font-semibold aria-[current]:bg-inverse aria-[current]:text-on-inverse"
+                className="flex min-h-[var(--tap-target)] items-center whitespace-nowrap rounded-full border border-border/20 bg-page px-5 text-sm font-medium transition-colors hover:border-border/50 aria-[current]:border-transparent aria-[current]:bg-surface aria-[current]:outline-dashed aria-[current]:outline-2 aria-[current]:outline-offset-2 aria-[current]:outline-accent"
               >
                 {category.name[locale]}
+                <span data-count aria-hidden className="ms-2 tabular-nums text-text-muted">
+                  {items.length}
+                </span>
               </a>
             </li>
           ))}
         </ul>
       </nav>
-      <div className="px-6 lg:px-12" style={{ zoom: zooms[size] }}>
+      <div className="px-6 lg:px-12">
         {sections.map(({ category, items }) => (
           <section key={category.id} id={category.id} className="scroll-mt-20 pt-12 print:pt-6">
             <h2 className="text-xl">{category.name[locale]}</h2>

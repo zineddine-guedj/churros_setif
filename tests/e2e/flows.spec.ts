@@ -1,6 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
 test.beforeEach(async ({ page }) => {
+  await page.route(/google\.com\/maps/, (route) => route.abort());
   // Slots and "today" depend on the clock.
   await page.clock.setFixedTime(new Date(2026, 11, 17, 12, 0));
   page.on("dialog", (d) => d.accept());
@@ -99,6 +100,51 @@ test.describe("public site", () => {
     await expect(page.locator(".reviews-track")).toHaveCSS("animation-play-state", "paused");
     await page.reload();
     await expect(page.getByRole("button", { name: "Relancer les animations" })).toBeVisible();
+  });
+
+  test("find us shows today's status, directions and a call button", async ({ page }) => {
+    await page.clock.setFixedTime(new Date(2026, 11, 17, 12, 0));
+    await page.goto("/fr");
+    await expect(page.getByText("Ouvert, jusqu’à 22:00".replace("’", "'"))).toBeVisible();
+    await expect(page.getByRole("link", { name: "Itinéraire" })).toHaveAttribute(
+      "href",
+      /google\.com\/maps\/dir\/.*Park%20Mall%20S%C3%A9tif/,
+    );
+    await expect(page.getByRole("link", { name: "Appeler" })).toHaveAttribute("href", /^tel:/);
+  });
+
+  test("the hero's second button opens the menu", async ({ page }) => {
+    await page.goto("/fr");
+    await page.locator("section").first().getByRole("link", { name: "Voir le menu" }).click();
+    await expect(page).toHaveURL(/\/fr\/menu$/);
+  });
+
+  test("the menu's view buttons are icons that still work", async ({ page }) => {
+    await page.goto("/fr/menu");
+    await expect(page.getByLabel("Taille du texte")).toHaveCount(0);
+    for (const name of ["Liste", "Grille", "Photos"]) {
+      const button = page.getByRole("button", { name, exact: true });
+      await expect(button.locator("svg")).toBeVisible();
+      expect((await button.innerText()).trim()).toBe("");
+    }
+    await page.getByRole("button", { name: "Grille", exact: true }).click();
+    await expect(page.getByRole("button", { name: "Grille", exact: true })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    await page.getByRole("button", { name: "Photos", exact: true }).click();
+    await expect(page.locator("main img")).toHaveCount(0);
+  });
+
+  test("menu category chips show how many items each has", async ({ page }) => {
+    await page.goto("/fr/menu");
+    await expect(page.getByText(/Prix relevés/)).toHaveCount(0);
+    await expect(page.getByRole("button", { name: "Imprimer" })).toHaveCount(0);
+    const chips = page.getByRole("navigation", { name: "Catégories" }).getByRole("link");
+    const first = chips.first();
+    const id = (await first.getAttribute("href"))!.slice(1);
+    const items = await page.locator(`section#${id} > ul > li`).count();
+    await expect(first.locator("[data-count]")).toHaveText(String(items));
   });
 
   test("a pack too big for the box switches to the next box size", async ({ page }) => {

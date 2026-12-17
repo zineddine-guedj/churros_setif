@@ -2,13 +2,20 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { brand } from "@/brand/brand.config";
-import { Star } from "@/components/motion/star";
+import { ButtonLink } from "@/components/ui/button";
+import { useState } from "react";
 import { useSiteData } from "@/data/repo";
+import { openStatus } from "@/lib/hours";
 
 export function FindUs() {
   const t = useTranslations("landing.find");
   const hours = useSiteData("hours");
   const locale = useLocale();
+  const settings = useSiteData("settings");
+  const [now] = useState(() => new Date());
+  const status = hours && openStatus(hours, now);
+  const phone = settings?.contact.phone ?? brand.contact.phone.e164;
+  const place = encodeURIComponent(`${brand.address.venue}, ${brand.address.city}`);
   const label = (d: { open: string; close: string; closed: boolean }) =>
     d.closed ? t("closed") : `${d.open} – ${d.close}`;
   // 4 January 2026 was a Sunday, so day N of the week is 4 + N.
@@ -44,14 +51,53 @@ export function FindUs() {
         )}
         <p className="mt-1 text-xs text-text-muted">{t("hoursNote")}</p>
       </div>
-      <figure className="relative grid min-h-64 place-items-center overflow-hidden rounded-lg border-2 border-dashed border-border bg-surface">
-        <div aria-hidden className="absolute size-56 rounded-full bg-brand opacity-30" />
-        <Star className="relative size-14 text-accent" />
-        <figcaption className="absolute bottom-4 px-4 text-center text-sm">
-          <strong className="block">{t("delivery")}</strong>
-          {t("deliveryNote")}
-        </figcaption>
-      </figure>
+      <div className="flex flex-col overflow-hidden rounded-lg bg-surface shadow-lg">
+        <div className="relative min-h-64 flex-1 bg-brand/30">
+          <iframe
+            title={t("map")}
+            src={`https://maps.google.com/maps?q=${place}&hl=${locale}&z=16&output=embed`}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            className="absolute inset-0 size-full border-0 [filter:sepia(0.3)_saturate(0.85)]"
+          />
+        </div>
+        <div className="flex flex-wrap items-center gap-3 p-5">
+          {status && (
+            <p
+              className={`flex min-h-[var(--tap-target)] items-center gap-2 rounded-full px-4 text-sm font-semibold ${status.open ? "bg-brand text-on-brand" : "bg-page"}`}
+            >
+              <span
+                aria-hidden
+                className={`size-2 rounded-full ${status.open ? "bg-accent motion-safe:animate-pulse" : "bg-text-muted"}`}
+              />
+              <bdi>
+                {status.open
+                  ? t("openUntil", { time: status.until })
+                  : status.opensToday
+                    ? t("opensAt", { time: status.opensToday })
+                    : t("closedToday")}
+              </bdi>
+            </p>
+          )}
+          <p className="text-sm text-text-muted">{t("deliveryArea")}</p>
+          <div className="flex w-full flex-wrap gap-2 sm:ms-auto sm:w-auto">
+            <ButtonLink
+              href={`https://www.google.com/maps/dir/?api=1&destination=${place}`}
+              target="_blank"
+              rel="noreferrer"
+              className="text-sm"
+            >
+              {t("directions")}
+            </ButtonLink>
+            <a
+              href={`tel:${phone}`}
+              className="inline-flex min-h-[var(--tap-target)] items-center rounded-full border-2 border-border px-5 text-sm font-semibold"
+            >
+              {t("call")}
+            </a>
+          </div>
+        </div>
+      </div>
     </section>
   );
 }
