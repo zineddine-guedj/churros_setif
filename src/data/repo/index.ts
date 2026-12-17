@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { orderableProducts } from "@/lib/catalogue";
 import seed from "@/data/seed.json";
-import type { SiteData } from "@/data/types";
+import type { Product, SiteData } from "@/data/types";
 import { createLocalRepo } from "./local";
 import type { Repo } from "./types";
 
@@ -14,7 +15,7 @@ function browserStorage() {
   }
 }
 
-export const repo: Repo = createLocalRepo(seed as SiteData, browserStorage());
+export const repo: Repo = createLocalRepo(seed as unknown as SiteData, browserStorage());
 
 /** Reads a collection and re-reads it after any write to it. `undefined` while loading. */
 export function useSiteData<K extends keyof SiteData>(name: K): SiteData[K] | undefined {
@@ -33,4 +34,15 @@ export function useSiteData<K extends keyof SiteData>(name: K): SiteData[K] | un
     };
   }, [name]);
   return value;
+}
+
+/** Products a customer can order right now, including ready-made boxes. `undefined` while loading. */
+export function useOrderableProducts(): Product[] | undefined {
+  const products = useSiteData("products");
+  const categories = useSiteData("categories");
+  const templates = useSiteData("boxTemplates");
+  return useMemo(
+    () => products && categories && templates && orderableProducts(products, categories, templates),
+    [products, categories, templates],
+  );
 }

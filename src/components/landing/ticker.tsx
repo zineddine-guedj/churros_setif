@@ -39,7 +39,7 @@ export function Ticker() {
   if (!items?.length) return null;
   const repeated = Array.from({ length: 4 }, () => items).flat();
   return (
-    <div className="overflow-hidden bg-inverse py-4 text-on-inverse" dir="ltr">
+    <div className="relative overflow-hidden bg-inverse py-4 text-on-inverse" dir="ltr">
       <p className="sr-only">{items.map((i) => i[locale]).join(", ")}</p>
       <div ref={track} aria-hidden className="flex w-max">
         {[0, 1].map((half) => (

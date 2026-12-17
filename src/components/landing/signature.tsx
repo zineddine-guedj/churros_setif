@@ -4,10 +4,11 @@ import Image from "next/image";
 
 import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 import { useLocale, useTranslations } from "next-intl";
+import { usePageLoaded } from "@/components/motion/use-page-loaded";
 import type { Locale } from "@/brand/brand.config";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { useSiteData } from "@/data/repo";
+import { useOrderableProducts } from "@/data/repo";
 import type { Product } from "@/data/types";
 import { formatPrice } from "@/lib/format";
 import { churroCount, useBox } from "@/store/box";
@@ -78,7 +79,8 @@ function ProductCard({ product }: { product: Product }) {
 
 export function Signature() {
   const t = useTranslations("landing.signature");
-  const products = useSiteData("products");
+  const products = useOrderableProducts();
+  const loaded = usePageLoaded();
 
   return (
     <section className="py-[var(--space-section)]">
@@ -87,12 +89,11 @@ export function Signature() {
         data-lenis-prevent-horizontal
         className="mt-8 flex snap-x gap-4 overflow-x-auto scroll-px-6 px-6 pb-6 lg:scroll-px-12 lg:px-12"
       >
-        {products
-          ?.filter((p) => p.available && p.categoryId === "churros")
-          .sort((a, b) => Number(b.featured) - Number(a.featured))
-          .map((p) => (
-            <ProductCard key={p.id} product={p} />
-          ))}
+        {loaded &&
+          products
+            ?.filter((p) => p.available && p.categoryId === "churros")
+            .sort((a, b) => Number(b.featured) - Number(a.featured))
+            .map((p) => <ProductCard key={p.id} product={p} />)}
       </ul>
     </section>
   );

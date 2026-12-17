@@ -5,7 +5,8 @@ import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useTranslations } from "next-intl";
-import { useSiteData } from "@/data/repo";
+import { usePageLoaded } from "@/components/motion/use-page-loaded";
+import { useOrderableProducts } from "@/data/repo";
 
 /**
  * Without JS or with reduced motion: three stacked chapters.
@@ -14,7 +15,8 @@ import { useSiteData } from "@/data/repo";
 export function Story() {
   const t = useTranslations("landing.story");
   const root = useRef<HTMLElement>(null);
-  const products = useSiteData("products");
+  const loaded = usePageLoaded();
+  const products = useOrderableProducts();
 
   const ways = products?.filter((p) => p.categoryId === "churros").length ?? 0;
   const iced = products?.find((p) => p.id === "churros-ice-cream")?.price ?? 0;
@@ -109,13 +111,15 @@ export function Story() {
               </p>
             </div>
             <div className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-lg group-[.is-pinned]:max-md:max-w-[min(15rem,32svh)]">
-              <Image
-                src={image}
-                alt=""
-                fill
-                sizes="(min-width: 768px) 24rem, 90vw"
-                className="object-cover"
-              />
+              {loaded && (
+                <Image
+                  src={image}
+                  alt=""
+                  fill
+                  sizes="(min-width: 768px) 24rem, 90vw"
+                  className="object-cover"
+                />
+              )}
             </div>
           </article>
         ))}

@@ -13,7 +13,9 @@ import { useSiteData } from "@/data/repo";
 export function Hero() {
   const t = useTranslations();
   const locale = useLocale() as Locale;
-  const title = useSiteData("content")?.hero[locale] || t("home.title");
+  const content = useSiteData("content");
+  const title = content?.hero[locale] || t("home.title");
+  const badge = content?.promo?.[locale] || t("landing.badge");
   const root = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -55,8 +57,10 @@ export function Hero() {
         src="/media/churros-box-sauces.jpg"
         alt=""
         fill
-        priority
-        sizes="100vw"
+        preload
+        fetchPriority="high"
+        quality={50}
+        sizes="(max-width: 768px) 60vw, 100vw"
         className="hero-photo -z-20 object-cover"
       />
       <div className="absolute inset-0 -z-10 bg-inverse opacity-55" />
@@ -97,7 +101,7 @@ export function Hero() {
       >
         <Star className="badge-spin absolute inset-0 size-full text-brand" />
         <span className="relative text-center font-display text-xs leading-tight lg:text-sm">
-          {t("landing.badge")}
+          {badge}
           <span className="block text-2xl lg:text-3xl">∞</span>
         </span>
       </div>

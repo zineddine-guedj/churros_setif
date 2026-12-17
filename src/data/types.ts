@@ -23,6 +23,10 @@ export type BoxTemplate = {
   price: number;
   allowedCategories: string[];
   image: string | null;
+  /** Composition: productId -> number of packs. */
+  items: Record<string, number>;
+  /** Offered to customers as a ready-made box. */
+  visible: boolean;
 };
 export type Customer = { name: string; phone: string; address?: string };
 export type Status = "new" | "confirmed" | "done" | "cancelled";
@@ -65,12 +69,16 @@ export type SiteContent = {
   banners: { id: string; text: Localized; visible: boolean }[];
 };
 export type Settings = {
+  /** False while the owner has paused orders and bookings. Missing means open. */
+  open?: boolean;
   contact: { phone: string };
   socials: Record<string, string>;
   whatsapp: string | null;
   locales: Locale[];
 };
+export type Media = { id: string; name: string; src: string };
 export type SiteData = {
+  media: Media[];
   categories: Category[];
   products: Product[];
   boxTemplates: BoxTemplate[];

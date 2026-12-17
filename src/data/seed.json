@@ -727,7 +727,11 @@
       "size": 6,
       "price": 650,
       "allowedCategories": ["churros", "toppings"],
-      "image": "/media/churros-box-sauces.jpg"
+      "image": "/media/churros-box-sauces.jpg",
+      "items": {
+        "churros-big-choco": 1
+      },
+      "visible": false
     },
     {
       "id": "box-12",
@@ -739,7 +743,11 @@
       "size": 12,
       "price": 1000,
       "allowedCategories": ["churros", "toppings"],
-      "image": "/media/box-mona-lisa.jpg"
+      "image": "/media/box-mona-lisa.jpg",
+      "items": {
+        "churros-big-family": 1
+      },
+      "visible": false
     }
   ],
   "orders": [],
@@ -848,6 +856,8 @@
       "instagram": "https://www.instagram.com/churros_setif/"
     },
     "whatsapp": null,
-    "locales": ["fr", "ar", "en"]
-  }
+    "locales": ["fr", "ar", "en"],
+    "open": true
+  },
+  "media": []
 }

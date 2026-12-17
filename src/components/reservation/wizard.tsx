@@ -64,6 +64,13 @@ export function Wizard({ type }: { type: Type }) {
 
   if (!hours || !reservations || !settings) return <Card className="min-h-96 max-w-xl" />;
 
+  if (settings.open === false)
+    return (
+      <Card className="max-w-xl p-6">
+        <p role="status">{t("paused")}</p>
+      </Card>
+    );
+
   const isEvent = type === "event";
   const slotsFor = (d: Date) => reservationSlots(hours, reservations, d, now);
   // Events are requests the shop confirms by hand, so table seats don't limit them.

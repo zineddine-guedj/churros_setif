@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import type { Locale } from "@/brand/brand.config";
 import { ButtonLink } from "@/components/ui/button";
 import { Drawer } from "@/components/ui/drawer";
-import { useSiteData } from "@/data/repo";
+import { useOrderableProducts } from "@/data/repo";
 import { formatPrice } from "@/lib/format";
 import { orderItems } from "@/lib/order";
 import { churroCount, useBox } from "@/store/box";
@@ -16,7 +16,7 @@ export function BoxCounter() {
   const locale = useLocale() as Locale;
   const [open, setOpen] = useState(false);
   const box = useBox();
-  const products = useSiteData("products") ?? [];
+  const products = useOrderableProducts() ?? [];
   const count = churroCount(box);
   const { size } = box;
   useEffect(() => void useBox.persist.rehydrate(), []);
@@ -32,7 +32,7 @@ export function BoxCounter() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        aria-label={t("open", { count, size })}
+        aria-label={`${count}/${size}, ${t("open", { count, size })}`}
         className="min-h-[var(--tap-target)] rounded-full bg-brand px-4 font-semibold tabular-nums text-on-brand"
       >
         <bdi dir="ltr">

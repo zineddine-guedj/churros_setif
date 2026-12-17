@@ -90,7 +90,8 @@
       "delivery": "Delivery",
       "deliveryNote": "Delivery zones to be confirmed",
       "call": "Call",
-      "whatsapp": "Message on WhatsApp"
+      "whatsapp": "Message on WhatsApp",
+      "closed": "Closed"
     }
   },
   "builder": {
@@ -102,14 +103,15 @@
     "remove": "Remove {name}",
     "total": "Total",
     "cta": "Continue my order",
-    "extras": "Sauces and ice cream"
+    "extras": "Sauces and ice cream",
+    "ready": "Ready-made boxes"
   },
   "menu": {
     "title": "The menu",
     "categories": "Categories",
     "soldOut": "Sold out",
     "add": "Add to my box",
-    "addNamed": "Add {name} to my box",
+    "addNamed": "Add to my box: {name}",
     "view": "View",
     "list": "List",
     "grid": "Grid",
@@ -167,7 +169,8 @@
     "reopen": "Open WhatsApp again",
     "message": {
       "hello": "Hello Churros Sétif, I'd like to order:"
-    }
+    },
+    "paused": "Orders and bookings are paused right now. Call us or check back later."
   },
   "reservation": {
     "title": "Book",
@@ -230,6 +233,7 @@
     "again": "Make another booking",
     "hello": "Hello Churros Sétif, I'd like to book:",
     "date": "Date",
-    "time": "Time"
+    "time": "Time",
+    "paused": "Orders and bookings are paused right now. Call us or check back later."
   }
 }

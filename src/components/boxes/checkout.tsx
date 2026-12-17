@@ -9,7 +9,7 @@ import type { Locale } from "@/brand/brand.config";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
-import { repo, useSiteData } from "@/data/repo";
+import { repo, useOrderableProducts, useSiteData } from "@/data/repo";
 import type { Order } from "@/data/types";
 import { formatPrice } from "@/lib/format";
 import { availableSlots, newId, normalizePhone, orderItems, whatsappUrl } from "@/lib/order";
@@ -39,7 +39,7 @@ export function Checkout() {
   const t = useTranslations("checkout");
   const locale = useLocale() as Locale;
   const box = useBox();
-  const products = useSiteData("products");
+  const products = useOrderableProducts();
   const zones = useSiteData("deliveryZones") ?? [];
   const hours = useSiteData("hours");
   const orders = useSiteData("orders");
@@ -149,6 +149,8 @@ export function Checkout() {
         </a>
       </div>
     );
+  } else if (settings.open === false) {
+    body = <p role="status">{t("paused")}</p>;
   } else if (items.length === 0) {
     body = <p>{t("empty")}</p>;
   } else if (review) {

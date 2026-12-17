@@ -85,36 +85,36 @@ References: [brand notes](assets/brand-raw/instagram-notes.md) · [images](asset
 
 ## Milestone 5: Admin
 
-- [ ] 5.1 Mock login with labelled demo credentials, route guard, role placeholder
-- [ ] 5.2 Admin layout: sidebar, mobile-friendly
-- [ ] 5.3 Dashboard: today's orders and reservations, open/closed toggle, sold-out toggles, top items
-- [ ] 5.4 Products CRUD: 3 languages, category, price, photo, tags, availability, featured
-- [ ] 5.5 Categories: order and visibility
-- [ ] 5.6 Prices: bulk inline editor with undo
-- [ ] 5.7 Box templates: size, composition, price
-- [ ] 5.8 Orders: list and status workflow
-- [ ] 5.9 Reservations: list, calendar, confirm/decline
-- [ ] 5.10 Delivery: zones, fees, minimums
-- [ ] 5.11 Hours: weekly schedule, exceptions, slot capacity
-- [ ] 5.12 Content: hero text, ticker, promo badge, banners, announcement bar
-- [ ] 5.13 Media library
-- [ ] 5.14 Settings: contact, socials, languages, WhatsApp number
-- [ ] 5.15 "Reset demo data" button
+- [x] 5.1 Mock login with labelled demo credentials, route guard, role placeholder
+- [x] 5.2 Admin layout: sidebar, mobile-friendly
+- [x] 5.3 Dashboard: today's orders and reservations, open/closed toggle, sold-out toggles, top items
+- [x] 5.4 Products CRUD: 3 languages, category, price, photo, tags, availability, featured
+- [x] 5.5 Categories: order and visibility
+- [x] 5.6 Prices: bulk inline editor with undo
+- [x] 5.7 Box templates: size, composition, price
+- [x] 5.8 Orders: list and status workflow
+- [x] 5.9 Reservations: list, calendar, confirm/decline
+- [x] 5.10 Delivery: zones, fees, minimums
+- [x] 5.11 Hours: weekly schedule, exceptions, slot capacity
+- [x] 5.12 Content: hero text, ticker, promo badge, banners, announcement bar
+- [x] 5.13 Media library
+- [x] 5.14 Settings: contact, socials, languages, WhatsApp number
+- [x] 5.15 "Reset demo data" button
 
 **Done when:** every admin change shows up immediately on the public pages in the same browser.
 
 ## Milestone 6: Polish, QA and demo
 
-- [ ] 6.1 Responsive pass at 360 / 768 / 1440 px
-- [ ] 6.2 RTL pass on every page
-- [ ] 6.3 Playwright screenshots of every page in FR/AR/EN at all three widths
-- [ ] 6.4 Playwright flows: box order, reservation + validation errors, admin price edit, sold-out, language switch
-- [ ] 6.5 axe-core: no critical or serious violations; contrast check on every brand pairing
-- [ ] 6.6 Lighthouse mobile: Performance ≥ 90, Accessibility ≥ 95, SEO ≥ 95; LCP < 2.5 s; hero video ≤ 1.5 MB
-- [ ] 6.7 Reduced-motion run: no scroll-jacking, all content readable
-- [ ] 6.8 Grep check: no color literals outside the brand files
-- [ ] 6.9 Deploy a preview to Vercel or Netlify (needs the client's OK on using their photos)
-- [ ] 6.10 Write walkthrough notes for the client
+- [x] 6.1 Responsive pass at 360 / 768 / 1440 px
+- [x] 6.2 RTL pass on every page
+- [x] 6.3 Playwright screenshots of every page in FR/AR/EN at all three widths
+- [x] 6.4 Playwright flows: box order, reservation + validation errors, admin price edit, sold-out, language switch
+- [x] 6.5 axe-core: no critical or serious violations; contrast check on every brand pairing
+- [ ] 6.6 Lighthouse mobile: Performance ≥ 90, Accessibility ≥ 95, SEO ≥ 95; LCP < 2.5 s; hero video ≤ 1.5 MB (Performance 93–96, Accessibility 100, SEO 100; LCP 2.6–3.1 s locally, still over target. No hero video yet.)
+- [x] 6.7 Reduced-motion run: no scroll-jacking, all content readable
+- [x] 6.8 Grep check: no color literals outside the brand files
+- [ ] 6.9 Deploy a preview to Vercel or Netlify (needs the client's OK on using their photos) — on hold until approved
+- [x] 6.10 Write walkthrough notes for the client
 
 **Done when:** all checks pass and there's a link to show the client.
 

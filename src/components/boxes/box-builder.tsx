@@ -3,7 +3,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import type { Locale } from "@/brand/brand.config";
 import { ButtonLink } from "@/components/ui/button";
-import { useSiteData } from "@/data/repo";
+import { useOrderableProducts } from "@/data/repo";
 import { formatPrice } from "@/lib/format";
 import { boxTotal, churroCount, useBox } from "@/store/box";
 
@@ -13,14 +13,15 @@ const sizes = [6, 12, 24];
 export function BoxBuilder({ withExtras = false }: { withExtras?: boolean }) {
   const t = useTranslations("builder");
   const locale = useLocale() as Locale;
-  const products = useSiteData("products");
+  const products = useOrderableProducts();
   const box = useBox();
 
   const count = churroCount(box);
   const packs = products?.filter((p) => p.pieces && p.available) ?? [];
   const extras = withExtras
-    ? (products?.filter((p) => p.available && ["toppings", "ice-cream"].includes(p.categoryId)) ??
-      [])
+    ? (products?.filter(
+        (p) => p.available && ["ready-boxes", "toppings", "ice-cream"].includes(p.categoryId),
+      ) ?? [])
     : [];
   const step =
     "grid size-[var(--tap-target)] place-items-center rounded-full bg-surface text-lg font-semibold disabled:opacity-40";
@@ -97,36 +98,44 @@ export function BoxBuilder({ withExtras = false }: { withExtras?: boolean }) {
           <>
             <h3 className="mt-8 text-base">{t("extras")}</h3>
             <ul className="divide-y divide-border">
-              {extras.map((p) => {
-                const name = p.name[locale],
-                  qty = box.extras[p.id] ?? 0;
-                return (
-                  <li key={p.id} className="flex items-center gap-3 py-2">
-                    <div className="min-w-0 flex-1">
-                      <p className="font-semibold">{name}</p>
-                      <p className="text-xs text-text-muted">{formatPrice(p.price, locale)}</p>
-                    </div>
-                    <button
-                      type="button"
-                      className={step}
-                      aria-label={t("remove", { name })}
-                      disabled={!qty}
-                      onClick={() => box.removeExtra(p.id)}
-                    >
-                      −
-                    </button>
-                    <span className="w-6 text-center tabular-nums">{qty}</span>
-                    <button
-                      type="button"
-                      className={step}
-                      aria-label={t("add", { name })}
-                      onClick={() => box.addExtra(p.id)}
-                    >
-                      +
-                    </button>
-                  </li>
-                );
-              })}
+              {[...extras]
+                .sort(
+                  (a, b) =>
+                    Number(b.categoryId === "ready-boxes") - Number(a.categoryId === "ready-boxes"),
+                )
+                .map((p) => {
+                  const name = p.name[locale],
+                    qty = box.extras[p.id] ?? 0;
+                  return (
+                    <li key={p.id} className="flex items-center gap-3 py-2">
+                      <div className="min-w-0 flex-1">
+                        <p className="font-semibold">{name}</p>
+                        <p className="text-xs text-text-muted">
+                          {p.categoryId === "ready-boxes" ? `${t("ready")}, ` : ""}
+                          {formatPrice(p.price, locale)}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        className={step}
+                        aria-label={t("remove", { name })}
+                        disabled={!qty}
+                        onClick={() => box.removeExtra(p.id)}
+                      >
+                        −
+                      </button>
+                      <span className="w-6 text-center tabular-nums">{qty}</span>
+                      <button
+                        type="button"
+                        className={step}
+                        aria-label={t("add", { name })}
+                        onClick={() => box.addExtra(p.id)}
+                      >
+                        +
+                      </button>
+                    </li>
+                  );
+                })}
             </ul>
           </>
         )}

@@ -3,6 +3,7 @@ import { createLocalRepo, type KeyValueStore } from "./local";
 import type { SiteData } from "@/data/types";
 
 const seed: SiteData = {
+  media: [],
   categories: [
     { id: "churros", name: { fr: "Churros", ar: "شوروس", en: "Churros" }, order: 1, visible: true },
   ],

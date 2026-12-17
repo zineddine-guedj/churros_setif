@@ -39,7 +39,7 @@ export function Header() {
           alt={brand.name}
           width={brand.logo.minWidthPx}
           height={brand.logo.minWidthPx}
-          priority
+          loading="eager"
         />
       </Link>
       <div className="flex items-center gap-2 justify-self-end">

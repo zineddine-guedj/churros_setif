@@ -1,12 +1,13 @@
 import { useTranslations } from "next-intl";
 import { brand } from "@/brand/brand.config";
 import { Drip } from "@/components/motion/drip";
+import { FooterContact } from "./footer-contact";
 
 export function Footer() {
   const t = useTranslations("footer");
-  const { address, contact, socials, slogan } = brand;
+  const { address, slogan } = brand;
   return (
-    <footer className="site-chrome overflow-hidden bg-inverse text-on-inverse">
+    <footer className="site-chrome overflow-hidden [contain-intrinsic-size:auto_32rem] [content-visibility:auto] bg-inverse text-on-inverse">
       <div className="bg-page">
         <Drip className="h-12 text-inverse lg:h-20" />
       </div>
@@ -23,20 +24,7 @@ export function Footer() {
             <span>
               {address.venue}, {address.floor}
             </span>
-            <a
-              className="inline-flex min-h-[var(--tap-target)] items-center underline"
-              href={`tel:${contact.phone.e164}`}
-            >
-              <bdi dir="ltr">{contact.phone.display}</bdi>
-            </a>
-            <a
-              className="inline-flex min-h-[var(--tap-target)] items-center underline"
-              href={socials.instagram}
-              target="_blank"
-              rel="noreferrer"
-            >
-              {t("follow")}
-            </a>
+            <FooterContact />
           </address>
         </div>
       </div>
