@@ -200,6 +200,25 @@ test.describe("public site", () => {
     await expect(directions).toBeFocused();
   });
 
+  test("shared links show a large preview card in the page's language", async ({ page }) => {
+    for (const locale of ["fr", "en", "ar"]) {
+      await page.goto(`/${locale}`);
+      const meta = (key: string) =>
+        page
+          .locator(`meta[property="${key}"], meta[name="${key}"]`)
+          .first()
+          .getAttribute("content");
+      expect(await meta("og:image")).toBe(`https://churros-setif.vercel.app/og/${locale}.jpg`);
+      expect(await meta("og:image:width")).toBe("1200");
+      expect(await meta("og:image:height")).toBe("630");
+      expect(await meta("og:title")).toContain("Churros Sétif");
+      expect(await meta("og:description")).toBeTruthy();
+      expect(await meta("twitter:card")).toBe("summary_large_image");
+      const image = await page.request.get(`/og/${locale}.jpg`);
+      expect(image.headers()["content-type"]).toBe("image/jpeg");
+    }
+  });
+
   test("a pack too big for the box switches to the next box size", async ({ page }) => {
     await page.goto("/fr/menu");
     await page.getByRole("button", { name: /Ajouter.*Churros Big Family/ }).click();

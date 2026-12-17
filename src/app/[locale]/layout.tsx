@@ -32,8 +32,26 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Omit<Props, "children">): Promise<Metadata> {
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) return {};
-  const t = await getTranslations({ locale, namespace: "meta" });
-  return { title: brand.name, description: t("description") };
+  const t = await getTranslations({ locale });
+  const description = t("meta.description");
+  const title = `${brand.name} | ${t("home.title")}`;
+  // The card each shared link shows; rendered by scripts/og-cards.mjs.
+  const image = { url: `/og/${locale}.jpg`, width: 1200, height: 630, alt: title };
+  return {
+    metadataBase: new URL(brand.url),
+    title: brand.name,
+    description,
+    openGraph: {
+      type: "website",
+      siteName: brand.name,
+      title,
+      description,
+      url: `/${locale}`,
+      locale: { fr: "fr_DZ", en: "en_GB", ar: "ar_DZ" }[locale],
+      images: [image],
+    },
+    twitter: { card: "summary_large_image", title, description, images: [image] },
+  };
 }
 
 export default async function LocaleLayout({ children, params }: Props) {

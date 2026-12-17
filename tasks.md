@@ -180,7 +180,7 @@ Review of every page at 1440 px and 375 px, in French and Arabic, against curren
 ### Missing basics of a modern site
 
 - [ ] 7.35 Favicon and phone home-screen icon (the site has none)
-- [ ] 7.36 Link preview image and text, so links shared on WhatsApp and Instagram show a photo and the name
+- [x] 7.36 Link preview image and text, so links shared on WhatsApp and Instagram show a photo and the name
 - [ ] 7.37 Google business data (address, hours, phone, menu link) in the page, so the shop shows up properly in search
 - [ ] 7.38 `sitemap.xml`, `robots.txt` and language alternates for each page
 - [ ] 7.39 A branded "page not found" page

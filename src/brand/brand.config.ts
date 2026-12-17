@@ -4,6 +4,8 @@
  */
 export const brand = {
   name: "Churros Sétif",
+  /** Where the site lives, for absolute links in shared-link previews. */
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://churros-setif.vercel.app",
   handle: "churros_setif",
   slogan: { text: "ذوق تفهم", romanized: "dhoug tefhem" },
   tagline: "Churros croustillants, glace fondante & chocolat à volonté",
