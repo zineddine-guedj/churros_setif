@@ -41,7 +41,31 @@ export function Hero() {
         });
       };
       el.addEventListener("pointermove", move);
-      return () => el.removeEventListener("pointermove", move);
+
+      // The buttons lean toward the pointer, then spring back.
+      const magnets = [...el.querySelectorAll<HTMLElement>("[data-magnet]")].map((button) => {
+        const pull = (e: PointerEvent) => {
+          const r = button.getBoundingClientRect();
+          gsap.to(button, {
+            x: (e.clientX - r.left - r.width / 2) * 0.3,
+            y: (e.clientY - r.top - r.height / 2) * 0.4,
+            duration: 0.4,
+            ease: "power3.out",
+          });
+        };
+        const release = () =>
+          gsap.to(button, { x: 0, y: 0, duration: 0.9, ease: "elastic.out(1, 0.4)" });
+        button.addEventListener("pointermove", pull);
+        button.addEventListener("pointerleave", release);
+        return () => {
+          button.removeEventListener("pointermove", pull);
+          button.removeEventListener("pointerleave", release);
+        };
+      });
+      return () => {
+        el.removeEventListener("pointermove", move);
+        magnets.forEach((off) => off());
+      };
     });
     return () => mm.revert();
   }, []);
@@ -80,10 +104,15 @@ export function Hero() {
           ))}
         </h1>
         <div className="mt-8 flex flex-wrap gap-3">
-          <ButtonLink href="/boxes" variant="brand">
+          <ButtonLink href="/boxes" variant="brand" data-magnet>
             {t("home.order")}
           </ButtonLink>
-          <ButtonLink href="/menu" variant="outline" className="!border-current !text-on-inverse">
+          <ButtonLink
+            href="/menu"
+            variant="outline"
+            data-magnet
+            className="!border-current !text-on-inverse"
+          >
             {t("home.menu")}
           </ButtonLink>
         </div>

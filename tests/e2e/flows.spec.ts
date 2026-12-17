@@ -2,8 +2,8 @@ import { expect, test, type Page } from "@playwright/test";
 
 test.beforeEach(async ({ page }) => {
   await page.route(/google\.com\/maps/, (route) => route.abort());
-  // Slots and "today" depend on the clock.
-  await page.clock.setFixedTime(new Date(2026, 11, 17, 12, 0));
+  // Slots and "today" depend on the clock. It keeps running from there, since GSAP reads Date.now.
+  await page.clock.setSystemTime(new Date(2026, 11, 17, 12, 0));
   page.on("dialog", (d) => d.accept());
 });
 
@@ -103,7 +103,6 @@ test.describe("public site", () => {
   });
 
   test("find us shows today's status, directions and a call button", async ({ page }) => {
-    await page.clock.setFixedTime(new Date(2026, 11, 17, 12, 0));
     await page.goto("/fr");
     await expect(page.getByText("Ouvert, jusqu’à 22:00".replace("’", "'"))).toBeVisible();
     await expect(page.getByRole("link", { name: "Itinéraire" })).toHaveAttribute(
@@ -162,8 +161,43 @@ test.describe("public site", () => {
     await expect(page.getByRole("dialog")).toBeHidden();
 
     await page.goto("/fr");
-    await page.getByRole("button", { name: /Agrandir la photo/ }).first().click();
+    await page
+      .getByRole("button", { name: /Agrandir la photo/ })
+      .first()
+      .click();
     await expect(page.getByRole("dialog").getByRole("img")).toBeVisible();
+  });
+
+  test("home: no box builder, no pinned scroll, promises and headings reveal", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto("/fr");
+    await page.waitForLoadState("networkidle");
+    await expect(page.locator(".pack-card")).toHaveCount(0);
+    await expect(page.getByRole("heading", { name: "Compose ta box" })).toHaveCount(0);
+    // The cards stay hidden until scrolled near, so scroll to the section title.
+    await page.getByRole("heading", { name: "Nos trois promesses" }).scrollIntoViewIfNeeded();
+    for (const title of ["Croustillant", "Fondant", "À volonté"])
+      await expect(page.getByRole("heading", { name: title, exact: true })).toBeVisible();
+    await expect(page.locator("[data-count]").first()).toHaveText("7");
+    await page.mouse.wheel(0, 4000);
+    await expect(page.locator(".pin-spacer")).toHaveCount(0);
+    const steps = page.getByRole("heading", { name: "Comment ça marche" });
+    await steps.scrollIntoViewIfNeeded();
+    await expect(steps).toBeVisible();
+    await expect(steps.locator("[data-word]").last()).toHaveCSS("transform", "none", {
+      timeout: 5000,
+    });
+  });
+
+  test("buttons in cards that have not risen yet are still reachable by keyboard", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto("/fr");
+    await page.waitForLoadState("networkidle");
+    const directions = page.getByRole("link", { name: "Itinéraire" });
+    await directions.focus();
+    await expect(directions).toBeFocused();
   });
 
   test("a pack too big for the box switches to the next box size", async ({ page }) => {

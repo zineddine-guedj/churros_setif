@@ -12,6 +12,8 @@ const pages = [
 test.beforeEach(async ({ page }) => {
   await page.route(/google\.com\/maps/, (route) => route.abort());
   await page.clock.setFixedTime(new Date(2026, 11, 17, 12, 0));
+  // Scroll reveals would change styles mid-check; hover colours still apply with reduced motion.
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.addInitScript(() => sessionStorage.setItem("churros:admin-session", "1"));
 });
 

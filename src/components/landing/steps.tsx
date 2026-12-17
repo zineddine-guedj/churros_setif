@@ -1,18 +1,25 @@
 import { useTranslations } from "next-intl";
+import { Reveal } from "@/components/motion/reveal";
 import { Star } from "@/components/motion/star";
+import { Words } from "@/components/motion/words";
 
 const steps = ["choose", "order", "enjoy"] as const;
 
 export function Steps() {
   const t = useTranslations("landing.steps");
   return (
-    <section className="px-6 py-[var(--space-section)] lg:px-12">
-      <h2 className="text-2xl">{t("title")}</h2>
+    <Reveal className="px-6 py-[var(--space-section)] lg:px-12">
+      <h2 className="text-2xl">
+        <Words text={t("title")} />
+      </h2>
       <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-6">
         {steps.map((key, i) => (
           <li key={key} className="relative">
             <div className="flex items-center">
-              <span className="relative grid size-16 shrink-0 place-items-center text-on-brand">
+              <span
+                data-pop
+                className="relative grid size-16 shrink-0 place-items-center text-on-brand"
+              >
                 <Star className="absolute inset-0 size-full text-brand" />
                 <span className="relative font-display font-bold">{i + 1}</span>
               </span>
@@ -40,6 +47,6 @@ export function Steps() {
           </li>
         ))}
       </ol>
-    </section>
+    </Reveal>
   );
 }

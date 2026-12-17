@@ -3,7 +3,9 @@
 import { useLocale, useTranslations } from "next-intl";
 import { brand } from "@/brand/brand.config";
 import { ButtonLink } from "@/components/ui/button";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { useReveal } from "@/components/motion/use-reveal";
+import { Words } from "@/components/motion/words";
 import { useSiteData } from "@/data/repo";
 import { openStatus } from "@/lib/hours";
 
@@ -13,6 +15,8 @@ export function FindUs() {
   const locale = useLocale();
   const settings = useSiteData("settings");
   const [now] = useState(() => new Date());
+  const root = useRef<HTMLElement>(null);
+  useReveal(root);
   const status = hours && openStatus(hours, now);
   const phone = settings?.contact.phone ?? brand.contact.phone.e164;
   const place = encodeURIComponent(`${brand.address.venue}, ${brand.address.city}`);
@@ -24,9 +28,14 @@ export function FindUs() {
   const week = [6, 0, 1, 2, 3, 4, 5].flatMap((n) => hours?.weekly.filter((d) => d.day === n) ?? []);
   const same = week.length > 0 && week.every((d) => label(d) === label(week[0]));
   return (
-    <section className="grid gap-10 px-6 py-[var(--space-section)] md:grid-cols-2 lg:px-12">
+    <section
+      ref={root}
+      className="grid gap-10 px-6 py-[var(--space-section)] md:grid-cols-2 lg:px-12"
+    >
       <div>
-        <h2 className="text-2xl">{t("title")}</h2>
+        <h2 className="text-2xl">
+          <Words text={t("title")} />
+        </h2>
         <address className="mt-6 text-lg not-italic">
           {brand.address.venue}
           <br />
@@ -51,7 +60,7 @@ export function FindUs() {
         )}
         <p className="mt-1 text-xs text-text-muted">{t("hoursNote")}</p>
       </div>
-      <div className="flex flex-col overflow-hidden rounded-lg bg-surface shadow-lg">
+      <div data-rise className="flex flex-col overflow-hidden rounded-lg bg-surface shadow-lg">
         <div className="relative min-h-64 flex-1 bg-brand/30">
           <iframe
             title={t("map")}

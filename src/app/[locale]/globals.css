@@ -151,7 +151,7 @@
   color: var(--color-on-accent);
 }
 
-html[data-motion-paused] .reviews-track {
+html[data-motion-paused] :is(.reviews-track, .float-star) {
   animation-play-state: paused;
 }
 
@@ -249,5 +249,22 @@ html[data-motion-paused] .reviews-track {
 @media (prefers-reduced-motion: reduce) {
   .photo-preview[open] {
     animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .float-star {
+    animation: float var(--float-time, 8s) ease-in-out infinite;
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    translate: 0 0;
+    rotate: 0deg;
+  }
+  50% {
+    translate: 0 -18px;
+    rotate: 25deg;
   }
 }

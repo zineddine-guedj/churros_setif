@@ -5,6 +5,9 @@ import { Photo } from "@/components/ui/photo";
 import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 import { useLocale, useTranslations } from "next-intl";
 import { usePageLoaded } from "@/components/motion/use-page-loaded";
+import { useReveal } from "@/components/motion/use-reveal";
+import { Words } from "@/components/motion/words";
+import { useRef } from "react";
 import type { Locale } from "@/brand/brand.config";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -42,7 +45,7 @@ function ProductCard({ product }: { product: Product }) {
   };
 
   return (
-    <li className="w-[min(17rem,78vw)] shrink-0 snap-start [perspective:900px]">
+    <li data-rise className="w-[min(17rem,78vw)] shrink-0 snap-start [perspective:900px]">
       <motion.div
         onPointerMove={move}
         onPointerLeave={leave}
@@ -84,10 +87,14 @@ export function Signature() {
   const t = useTranslations("landing.signature");
   const products = useOrderableProducts();
   const loaded = usePageLoaded();
+  const root = useRef<HTMLElement>(null);
+  useReveal(root, loaded && products !== undefined);
 
   return (
-    <section className="py-[var(--space-section)]">
-      <h2 className="px-6 text-2xl lg:px-12">{t("title")}</h2>
+    <section ref={root} className="py-[var(--space-section)]">
+      <h2 className="px-6 text-2xl lg:px-12">
+        <Words text={t("title")} />
+      </h2>
       <ul
         data-lenis-prevent-horizontal
         className="mt-8 flex snap-x gap-4 overflow-x-auto scroll-px-6 px-6 pb-6 lg:scroll-px-12 lg:px-12"
