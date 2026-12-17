@@ -113,7 +113,7 @@ References: [brand notes](assets/brand-raw/instagram-notes.md) · [images](asset
 - [ ] 6.6 Lighthouse mobile: Performance ≥ 90, Accessibility ≥ 95, SEO ≥ 95; LCP < 2.5 s; hero video ≤ 1.5 MB (Performance 93–96, Accessibility 100, SEO 100; LCP 2.6–3.1 s locally, still over target. No hero video yet.)
 - [x] 6.7 Reduced-motion run: no scroll-jacking, all content readable
 - [x] 6.8 Grep check: no color literals outside the brand files
-- [ ] 6.9 Deploy a preview to Vercel or Netlify (needs the client's OK on using their photos) — photos approved 17 Dec 2026, ready to do
+- [x] 6.9 Deploy a preview to Vercel or Netlify (needs the client's OK on using their photos) — deployed to Vercel 17 Dec 2026
 - [x] 6.10 Write walkthrough notes for the client
 
 **Done when:** all checks pass and there's a link to show the client.
