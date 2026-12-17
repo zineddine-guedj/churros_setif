@@ -25,7 +25,7 @@ export function FooterInstagram() {
   if (!url) return null;
   return (
     <a
-      className="mt-6 inline-flex min-h-[var(--tap-target)] items-center gap-3 rounded-full border border-border/20 bg-page px-6 text-sm text-text"
+      className="mt-6 inline-flex min-h-[var(--tap-target)] items-center gap-3 rounded-full border border-border/20 bg-page px-6 text-sm text-text transition-colors hover:border-brand hover:bg-surface"
       href={url}
       target="_blank"
       rel="noreferrer"

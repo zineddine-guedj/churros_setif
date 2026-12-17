@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { Photo } from "@/components/ui/photo";
 import { useLocale, useTranslations } from "next-intl";
 import { brand, type Locale } from "@/brand/brand.config";
 import { ButtonLink } from "@/components/ui/button";
@@ -23,7 +23,7 @@ export function BoxBuilder({ withExtras = false }: { withExtras?: boolean }) {
       ) ?? [])
     : [];
   const step =
-    "grid size-[var(--tap-target)] place-items-center rounded-full bg-surface text-lg font-semibold disabled:opacity-40";
+    "grid size-[var(--tap-target)] place-items-center rounded-full bg-surface text-lg font-semibold transition not-disabled:hover:bg-brand not-disabled:active:scale-90 disabled:cursor-not-allowed disabled:opacity-40";
 
   const rows = box.size <= 6 ? 1 : box.size <= 12 ? 2 : 3;
   const stick = ["h-48", "h-28", "h-[4.75rem]"][rows - 1];
@@ -41,7 +41,7 @@ export function BoxBuilder({ withExtras = false }: { withExtras?: boolean }) {
                 aria-pressed={box.size === size}
                 disabled={size < count}
                 onClick={() => box.setSize(size)}
-                className="min-h-[var(--tap-target)] min-w-16 rounded-full font-semibold text-text-muted transition-colors aria-pressed:bg-accent aria-pressed:text-on-accent disabled:opacity-40"
+                className="min-h-[var(--tap-target)] min-w-16 rounded-full font-semibold text-text-muted transition-colors not-disabled:hover:bg-surface not-disabled:hover:text-text aria-pressed:bg-accent aria-pressed:text-on-accent aria-pressed:hover:bg-text aria-pressed:hover:text-on-accent disabled:cursor-not-allowed disabled:opacity-40"
               >
                 {size}
               </button>
@@ -95,17 +95,16 @@ export function BoxBuilder({ withExtras = false }: { withExtras?: boolean }) {
                 style={{ animationDelay: `${i * 70}ms` }}
                 className={`pack-card flex flex-col overflow-hidden rounded-lg bg-page ring-2 transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-lg motion-reduce:hover:translate-y-0 ${inBox ? "ring-accent" : "ring-transparent"}`}
               >
-                <div className="relative aspect-[4/5] bg-surface">
-                  {p.image && (
-                    <Image
-                      src={p.image}
-                      alt=""
-                      fill
-                      sizes="(min-width: 1280px) 16rem, 45vw"
-                      className="object-cover"
-                    />
-                  )}
-                </div>
+                {p.image ? (
+                  <Photo
+                    src={p.image}
+                    name={p.name[locale]}
+                    sizes="(min-width: 1280px) 16rem, 45vw"
+                    className="aspect-[4/5] w-full bg-surface"
+                  />
+                ) : (
+                  <div className="aspect-[4/5] bg-surface" />
+                )}
                 <div className="flex flex-1 flex-col gap-1 p-3 text-center">
                   <p className="font-semibold leading-tight">{name}</p>
                   <p className="text-xs text-text-muted">{p.desc[locale]}</p>

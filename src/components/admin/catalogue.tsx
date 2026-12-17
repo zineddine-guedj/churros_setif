@@ -260,7 +260,7 @@ export function Categories() {
   if (!categories) return null;
   const sorted = [...categories].sort((a, b) => a.order - b.order);
   const arrow =
-    "grid size-[var(--tap-target)] place-items-center rounded-full border-2 border-border disabled:opacity-40";
+    "grid size-[var(--tap-target)] place-items-center rounded-full border-2 border-border transition-colors not-disabled:hover:bg-surface disabled:cursor-not-allowed disabled:opacity-40";
   return (
     <Page
       title="Catégories"

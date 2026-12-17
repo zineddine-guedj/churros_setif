@@ -26,7 +26,7 @@ const pickerLocales = { fr, ar: arDZ, en: enGB };
 const tags = { fr: "fr-DZ", ar: "ar-DZ", en: "en-GB" };
 const digits = (s: string) => s.replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x660));
 const control =
-  "flex min-h-[var(--tap-target)] items-center justify-center rounded-full border-2 border-border px-4 text-sm font-semibold";
+  "flex min-h-[var(--tap-target)] items-center justify-center rounded-full border-2 border-border px-4 text-sm font-semibold transition-colors not-disabled:hover:bg-surface disabled:cursor-not-allowed disabled:opacity-40";
 
 export function Wizard({ type }: { type: Type }) {
   const t = useTranslations("reservation");
@@ -300,7 +300,7 @@ export function Wizard({ type }: { type: Type }) {
                   {daySlots.map((s) => (
                     <label
                       key={`${s.date}T${s.time}`}
-                      className={`${control} cursor-pointer tabular-nums has-checked:bg-accent has-checked:text-on-accent has-focus-visible:outline-2`}
+                      className={`${control} cursor-pointer tabular-nums has-checked:bg-accent has-checked:text-on-accent has-checked:hover:bg-text has-focus-visible:outline-2`}
                     >
                       <input
                         type="radio"

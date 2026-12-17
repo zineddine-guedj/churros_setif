@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { Photo } from "@/components/ui/photo";
 import { useTranslations } from "next-intl";
 
 const photos = [
@@ -20,12 +20,10 @@ export function Social() {
       <ul className="mt-8 grid grid-cols-2 gap-2 px-2 md:grid-cols-4">
         {photos.map((name) => (
           <li key={name} className="relative aspect-square overflow-hidden rounded-md">
-            <Image
+            <Photo
               src={`/media/${name}.jpg`}
-              alt=""
-              fill
               sizes="(min-width: 768px) 25vw, 50vw"
-              className="object-cover"
+              className="size-full"
             />
           </li>
         ))}

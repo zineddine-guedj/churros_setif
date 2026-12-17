@@ -123,7 +123,7 @@ export function Reservations() {
     (a, b) => `${a.date}${a.time}`.localeCompare(`${b.date}${b.time}`),
   );
   const tab =
-    "min-h-[var(--tap-target)] rounded-full border-2 border-border px-5 text-sm font-semibold aria-pressed:bg-accent aria-pressed:text-on-accent";
+    "min-h-[var(--tap-target)] rounded-full border-2 border-border px-5 text-sm font-semibold transition-colors hover:bg-surface aria-pressed:bg-accent aria-pressed:text-on-accent aria-pressed:hover:bg-text";
   return (
     <Page title="Réservations">
       {notice}

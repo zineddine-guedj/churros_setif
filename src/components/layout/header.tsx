@@ -14,7 +14,7 @@ export function Header() {
         <Link
           href="/"
           aria-label={t("nav.home")}
-          className="grid size-16 shrink-0 place-items-center overflow-hidden rounded-full border border-border/15 bg-page xl:size-20"
+          className="grid size-16 shrink-0 place-items-center overflow-hidden rounded-full border border-border/15 bg-page transition hover:border-brand hover:shadow-md xl:size-20"
         >
           <Image
             src={brand.logo.src}

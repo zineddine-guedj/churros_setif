@@ -91,7 +91,7 @@ export function FindUs() {
             </ButtonLink>
             <a
               href={`tel:${phone}`}
-              className="inline-flex min-h-[var(--tap-target)] items-center rounded-full border-2 border-border px-5 text-sm font-semibold"
+              className="inline-flex min-h-[var(--tap-target)] items-center rounded-full border-2 border-border px-5 text-sm font-semibold transition hover:bg-page hover:shadow-md motion-safe:hover:-translate-y-0.5"
             >
               {t("call")}
             </a>

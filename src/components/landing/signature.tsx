@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { Photo } from "@/components/ui/photo";
 
 import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 import { useLocale, useTranslations } from "next-intl";
@@ -51,9 +51,12 @@ function ProductCard({ product }: { product: Product }) {
       >
         <Card className="flex h-full flex-col">
           {product.image && (
-            <div className="relative aspect-[4/5]">
-              <Image src={product.image} alt="" fill sizes="17rem" className="object-cover" />
-            </div>
+            <Photo
+              src={product.image}
+              name={product.name[locale]}
+              sizes="17rem"
+              className="aspect-[4/5] w-full"
+            />
           )}
           <div className="flex flex-1 flex-col gap-3 p-4">
             <div className="flex-1">

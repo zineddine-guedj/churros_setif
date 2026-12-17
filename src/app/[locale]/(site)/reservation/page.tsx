@@ -31,7 +31,7 @@ export default async function Page({ params, searchParams }: Props) {
               replace
               scroll={false}
               aria-current={value === type ? "page" : undefined}
-              className="flex min-h-[var(--tap-target)] items-center rounded-full px-5 text-sm font-semibold text-text-muted transition-colors hover:text-text aria-[current]:bg-accent aria-[current]:text-on-accent"
+              className="flex min-h-[var(--tap-target)] items-center rounded-full px-5 text-sm font-semibold text-text-muted transition-colors hover:bg-surface hover:text-text aria-[current]:bg-accent aria-[current]:text-on-accent aria-[current]:hover:bg-text"
             >
               {t(`types.${value}`)}
             </Link>

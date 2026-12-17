@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { Photo } from "@/components/ui/photo";
 import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import type { Locale } from "@/brand/brand.config";
@@ -72,17 +72,13 @@ function Item({ product, grid, photos }: { product: Product; grid: boolean; phot
     <li className="break-inside-avoid">
       <Card className={`flex h-full ${grid ? "flex-col" : "items-stretch"}`}>
         {photos && product.image && (
-          <div
-            className={`relative shrink-0 print:hidden ${grid ? "aspect-[4/5]" : "w-28 sm:w-36"}`}
-          >
-            <Image
-              src={product.image}
-              alt=""
-              fill
-              sizes={grid ? "20rem" : "9rem"}
-              className={`object-cover ${product.available ? "" : "grayscale"}`}
-            />
-          </div>
+          <Photo
+            src={product.image}
+            name={product.name[locale]}
+            sizes={grid ? "20rem" : "9rem"}
+            className={`shrink-0 print:hidden ${grid ? "aspect-[4/5]" : "w-28 sm:w-36"}`}
+            imageClassName={product.available ? "" : "grayscale"}
+          />
         )}
         <div className="flex min-w-0 flex-1 flex-col gap-2 p-4">
           <div className="flex items-baseline justify-between gap-3">
@@ -175,7 +171,7 @@ export function MenuView() {
   }, [active]);
 
   const iconButton =
-    "grid size-[var(--tap-target)] place-items-center rounded-full transition-colors hover:bg-surface aria-pressed:bg-accent aria-pressed:text-on-accent";
+    "grid size-[var(--tap-target)] place-items-center rounded-full transition-colors hover:bg-surface aria-pressed:bg-accent aria-pressed:text-on-accent aria-pressed:hover:bg-text";
 
   return (
     <div className="pb-[var(--space-section)]">
@@ -231,7 +227,7 @@ export function MenuView() {
                 href={`#${category.id}`}
                 data-chip={category.id}
                 aria-current={active === category.id ? "true" : undefined}
-                className="flex min-h-[var(--tap-target)] items-center whitespace-nowrap rounded-full border border-border/20 bg-page px-5 text-sm font-medium transition-colors hover:border-border/50 aria-[current]:border-transparent aria-[current]:bg-surface aria-[current]:outline-dashed aria-[current]:outline-2 aria-[current]:outline-offset-2 aria-[current]:outline-accent"
+                className="flex min-h-[var(--tap-target)] items-center whitespace-nowrap rounded-full border border-border/20 bg-page px-5 text-sm font-medium transition-colors hover:border-border/50 aria-[current]:border-transparent aria-[current]:bg-surface aria-[current]:outline-dashed aria-[current]:outline-2 aria-[current]:outline-offset-2 aria-[current]:outline-accent aria-[current]:hover:bg-brand/40"
               >
                 {category.name[locale]}
                 <span data-count aria-hidden className="ms-2 tabular-nums text-text-muted">

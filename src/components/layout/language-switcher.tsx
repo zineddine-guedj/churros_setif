@@ -34,7 +34,7 @@ export function LanguageSwitcher() {
               hrefLang={locale}
               aria-label={`${locale === "ar" ? "ع" : locale.toUpperCase()}, ${names[locale]}`}
               aria-current={locale === current ? "true" : undefined}
-              className={`grid size-[var(--tap-target)] place-items-center rounded-full text-text-muted transition-colors hover:text-text aria-[current]:bg-surface aria-[current]:text-text ${locale === "ar" ? "text-lg" : "text-sm"}`}
+              className={`grid size-[var(--tap-target)] place-items-center rounded-full text-text-muted transition-colors hover:bg-surface/60 hover:text-text aria-[current]:bg-surface aria-[current]:hover:bg-brand/40 aria-[current]:text-text ${locale === "ar" ? "text-lg" : "text-sm"}`}
             >
               {locale === "ar" ? "ع" : locale.toUpperCase()}
             </Link>

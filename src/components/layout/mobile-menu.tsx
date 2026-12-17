@@ -30,7 +30,7 @@ export function MobileMenu() {
         aria-controls="mobile-menu"
         aria-label={t(open ? "closeMenu" : "openMenu")}
         onClick={() => setOpen(!open)}
-        className="grid size-14 shrink-0 place-content-center gap-1.5 rounded-full bg-surface"
+        className="grid size-14 shrink-0 place-content-center gap-1.5 rounded-full bg-surface transition-colors hover:bg-brand"
       >
         <span aria-hidden className={`${bar} ${open ? "translate-y-1 rotate-45" : ""}`} />
         <span aria-hidden className={`${bar} ${open ? "-translate-y-1 -rotate-45" : ""}`} />
@@ -46,7 +46,7 @@ export function MobileMenu() {
               <Link
                 href={href}
                 onClick={close}
-                className="flex min-h-14 items-center text-sm font-medium uppercase tracking-[0.14em] rtl:tracking-normal"
+                className="flex min-h-14 items-center text-sm font-medium uppercase tracking-[0.14em] transition-[color,padding] hover:ps-2 hover:text-accent rtl:tracking-normal"
               >
                 {t(key)}
               </Link>
@@ -58,7 +58,7 @@ export function MobileMenu() {
           <Link
             href="/boxes"
             onClick={close}
-            className="flex min-h-[var(--tap-target)] items-center rounded-full border border-brand bg-surface px-5 text-xs font-semibold uppercase tracking-[0.14em] rtl:tracking-normal"
+            className="flex min-h-[var(--tap-target)] items-center rounded-full border border-brand bg-surface px-5 text-xs font-semibold uppercase tracking-[0.14em] transition-colors hover:bg-brand rtl:tracking-normal"
           >
             {t("order")}
           </Link>

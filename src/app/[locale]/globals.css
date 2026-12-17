@@ -208,3 +208,46 @@ html[data-motion-paused] .reviews-track {
     transform: translateY(-0.2rem) rotate(-0.5deg);
   }
 }
+
+@layer components {
+  /* Hover for underlined text links and buttons. */
+  :is(a, button).underline {
+    text-underline-offset: 0.2em;
+    transition:
+      color 150ms,
+      text-decoration-thickness 150ms;
+  }
+  :is(a, button).underline:not(:disabled):hover {
+    color: var(--color-accent);
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* The calendar library's styles are unlayered, so these must be too. */
+.reservation-calendar .rdp-day_button,
+.reservation-calendar :is(.rdp-button_previous, .rdp-button_next) {
+  border-radius: 999px;
+  transition: background-color 150ms;
+}
+.reservation-calendar .rdp-day:not(.rdp-selected, .rdp-disabled) .rdp-day_button:hover,
+.reservation-calendar :is(.rdp-button_previous, .rdp-button_next):not(:disabled):hover {
+  background-color: var(--color-surface);
+}
+.reservation-calendar .rdp-selected .rdp-day_button:hover {
+  background-color: var(--color-text);
+}
+
+.photo-preview[open] {
+  animation: photo-in 200ms ease-out;
+}
+@keyframes photo-in {
+  from {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .photo-preview[open] {
+    animation: none;
+  }
+}

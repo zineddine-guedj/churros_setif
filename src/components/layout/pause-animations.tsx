@@ -14,7 +14,7 @@ export function PauseAnimations() {
     <button
       type="button"
       onClick={() => setMotionPaused(!paused)}
-      className="inline-flex min-h-[var(--tap-target)] items-center gap-3 rounded-full border border-border/20 bg-page px-5 text-sm text-text motion-reduce:hidden"
+      className="inline-flex min-h-[var(--tap-target)] items-center gap-3 rounded-full border border-border/20 bg-page px-5 text-sm text-text transition-colors hover:border-brand hover:bg-surface motion-reduce:hidden"
     >
       <span aria-hidden className="text-accent">
         {paused ? "▶\uFE0E" : "⏸\uFE0E"}

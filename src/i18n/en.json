@@ -243,5 +243,10 @@
     "time": "Time",
     "paused": "Orders and bookings are paused right now. Call us or check back later.",
     "today": "Today"
+  },
+  "photo": {
+    "open": "Enlarge photo",
+    "openNamed": "Enlarge photo: {name}",
+    "close": "Close"
   }
 }

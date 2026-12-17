@@ -243,5 +243,10 @@
     "time": "Heure",
     "paused": "Les commandes et les réservations sont en pause pour le moment. Appelle-nous ou repasse plus tard.",
     "today": "Aujourd'hui"
+  },
+  "photo": {
+    "open": "Agrandir la photo",
+    "openNamed": "Agrandir la photo : {name}",
+    "close": "Fermer"
   }
 }

@@ -147,9 +147,28 @@ test.describe("public site", () => {
     await expect(first.locator("[data-count]")).toHaveText(String(items));
   });
 
+  test("clicking a photo opens a bigger preview that closes again", async ({ page }) => {
+    await page.goto("/fr/menu");
+    const photo = page.getByRole("button", { name: /Agrandir la photo.*Churros Classico/ });
+    await photo.click();
+    const preview = page.getByRole("dialog");
+    await expect(preview.getByRole("img", { name: "Churros Classico" })).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(preview).toBeHidden();
+    await expect(photo).toBeFocused();
+
+    await photo.click();
+    await page.getByRole("dialog").getByRole("button", { name: "Fermer" }).click();
+    await expect(page.getByRole("dialog")).toBeHidden();
+
+    await page.goto("/fr");
+    await page.getByRole("button", { name: /Agrandir la photo/ }).first().click();
+    await expect(page.getByRole("dialog").getByRole("img")).toBeVisible();
+  });
+
   test("a pack too big for the box switches to the next box size", async ({ page }) => {
     await page.goto("/fr/menu");
-    await page.getByRole("button", { name: /Churros Big Family/ }).click();
+    await page.getByRole("button", { name: /Ajouter.*Churros Big Family/ }).click();
     await expect
       .poll(() => page.evaluate(() => localStorage.getItem("churros:v1:box")))
       .toMatch(/"size":12.*"churros-big-family":12|"churros-big-family":12.*"size":12/);

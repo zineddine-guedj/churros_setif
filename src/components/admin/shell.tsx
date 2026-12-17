@@ -31,7 +31,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
   if (!signedIn) return null;
 
   const item =
-    "flex min-h-[var(--tap-target)] items-center whitespace-nowrap rounded-full px-4 text-sm font-semibold";
+    "flex min-h-[var(--tap-target)] items-center whitespace-nowrap rounded-full px-4 text-sm font-semibold transition-colors hover:bg-on-inverse/10 hover:text-on-inverse";
   return (
     <div className="min-h-dvh lg:grid lg:grid-cols-[15rem_1fr]">
       <aside className="bg-inverse p-3 text-on-inverse lg:p-4">
@@ -47,7 +47,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
                     <Link
                       href={href}
                       aria-current={pathname === href ? "page" : undefined}
-                      className={`${item} aria-[current]:bg-brand aria-[current]:text-on-brand`}
+                      className={`${item} aria-[current]:bg-brand aria-[current]:text-on-brand aria-[current]:hover:bg-surface aria-[current]:hover:text-text`}
                     >
                       {label}
                     </Link>
