@@ -6,7 +6,6 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLocale, useTranslations } from "next-intl";
 import type { Locale } from "@/brand/brand.config";
-import { Star } from "@/components/motion/star";
 import { ButtonLink } from "@/components/ui/button";
 import { useSiteData } from "@/data/repo";
 
@@ -15,7 +14,6 @@ export function Hero() {
   const locale = useLocale() as Locale;
   const content = useSiteData("content");
   const title = content?.hero[locale] || t("home.title");
-  const badge = content?.promo?.[locale] || t("landing.badge");
   const root = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -81,7 +79,6 @@ export function Hero() {
             </span>
           ))}
         </h1>
-        <p className="mt-6 max-w-prose text-lg">{t("home.intro")}</p>
         <div className="mt-8 flex flex-wrap gap-3">
           <ButtonLink href="/boxes" variant="brand">
             {t("home.order")}
@@ -94,16 +91,6 @@ export function Hero() {
             {t("home.reserve")}
           </ButtonLink>
         </div>
-      </div>
-      <div
-        aria-hidden
-        className="absolute end-4 top-6 grid size-32 place-items-center text-on-brand lg:end-12 lg:top-12 lg:size-44"
-      >
-        <Star className="badge-spin absolute inset-0 size-full text-brand" />
-        <span className="relative text-center font-display text-xs leading-tight lg:text-sm">
-          {badge}
-          <span className="block text-2xl lg:text-3xl">∞</span>
-        </span>
       </div>
     </section>
   );

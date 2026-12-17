@@ -44,7 +44,6 @@ export function FindUs() {
         )}
         <p className="mt-1 text-xs text-text-muted">{t("hoursNote")}</p>
       </div>
-      {/* Placeholder until the client confirms whether and where they deliver. */}
       <figure className="relative grid min-h-64 place-items-center overflow-hidden rounded-lg border-2 border-dashed border-border bg-surface">
         <div aria-hidden className="absolute size-56 rounded-full bg-brand opacity-30" />
         <Star className="relative size-14 text-accent" />

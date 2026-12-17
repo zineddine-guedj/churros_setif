@@ -6,7 +6,7 @@ Notes pour présenter le site au client. Compter une dizaine de minutes.
 
 - C'est une démo. Les commandes, les réservations et les modifications sont enregistrées **dans le navigateur utilisé**. Une commande passée depuis un autre téléphone n'apparaîtra pas dans la gestion : ça viendra avec le serveur (phase 2).
 - La connexion à la gestion est factice et ne protège rien.
-- Les horaires, la capacité, la zone de livraison et les avis clients sont des exemples.
+- Les horaires, la capacité, les frais de livraison et les avis clients sont des exemples.
 - Faire toute la démo dans **le même navigateur**, idéalement avec deux onglets : le site et la gestion.
 
 ## 1. Le site (4 min)
@@ -32,7 +32,7 @@ Ouvrir `/fr/admin`. Identifiant `admin`, mot de passe `churros`.
 1. **Tableau de bord** : la commande et la réservation qu'on vient de faire.
 2. **Prix** : passer le Classico à 275, enregistrer, montrer le menu dans l'autre onglet. Revenir et cliquer **Annuler**.
 3. **Épuisé aujourd'hui ?** : décocher un produit, il passe « Épuisé » sur le menu.
-4. **Contenu** : changer la barre d'annonce, enregistrer, montrer le haut du site.
+4. **Contenu** : changer le titre de la page d'accueil, enregistrer, montrer le résultat.
 5. **Réservations** : confirmer ou refuser la demande.
 6. **Ouvert aux commandes** : décocher, montrer que la commande et la réservation se mettent en pause. Recocher.
 
@@ -44,7 +44,7 @@ Entre deux présentations : **Réglages > Réinitialiser les données de démo**
 - [ ] L'accord pour utiliser les photos Instagram
 - [ ] Les horaires réels
 - [ ] Le numéro WhatsApp qui reçoit les commandes
-- [ ] Livraison : oui ou non, quelles zones, quels frais, quel minimum
+- [ ] Livraison à Sétif (confirmée) : quels frais, quel minimum de commande
 - [ ] Nombre de places assises, et combien de temps une table reste occupée
 - [ ] Délai minimum pour une réservation de groupe
 - [ ] Le menu et les prix à jour (ceux de la démo datent de 2025)

@@ -9,7 +9,10 @@
     "reservation": "Reservations",
     "events": "Events",
     "language": "Language",
-    "home": "Home"
+    "home": "Home",
+    "order": "Order now",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
   },
   "box": {
     "open": "Open my box, {count} of {size} churros",
@@ -29,7 +32,13 @@
   },
   "footer": {
     "find": "Find us",
-    "follow": "Instagram"
+    "follow": "Instagram",
+    "links": "Site links",
+    "order": "Complete my order",
+    "home": "Home",
+    "pause": "Pause animations",
+    "play": "Play animations",
+    "cod": "Pay on receipt"
   },
   "landing": {
     "badge": "Endless",
@@ -88,7 +97,7 @@
       "hoursNote": "Sample hours, to be confirmed",
       "daily": "Every day",
       "delivery": "Delivery",
-      "deliveryNote": "Delivery zones to be confirmed",
+      "deliveryNote": "Sétif",
       "call": "Call",
       "whatsapp": "Message on WhatsApp",
       "closed": "Closed"
@@ -234,6 +243,7 @@
     "hello": "Hello Churros Sétif, I'd like to book:",
     "date": "Date",
     "time": "Time",
-    "paused": "Orders and bookings are paused right now. Call us or check back later."
+    "paused": "Orders and bookings are paused right now. Call us or check back later.",
+    "today": "Today"
   }
 }

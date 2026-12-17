@@ -62,11 +62,11 @@ export function Wizard({ type }: { type: Type }) {
     setStep(to);
   };
 
-  if (!hours || !reservations || !settings) return <Card className="min-h-96 max-w-xl" />;
+  if (!hours || !reservations || !settings) return <Card className="min-h-96" />;
 
   if (settings.open === false)
     return (
-      <Card className="max-w-xl p-6">
+      <Card className="p-6 sm:p-8">
         <p role="status">{t("paused")}</p>
       </Card>
     );
@@ -153,16 +153,16 @@ export function Wizard({ type }: { type: Type }) {
 
   const stepNames = [...steps, "done"] as const;
   const progress = (
-    <ol aria-label={t("steps.label")} className="mb-6 flex flex-wrap gap-x-4 gap-y-1 text-xs">
+    <ol aria-label={t("steps.label")} className="mb-8 grid grid-cols-5 gap-1.5 text-xs">
       {stepNames.map((key, i) => {
         const at = saved ? 4 : step;
         return (
           <li
             key={key}
             aria-current={i === at ? "step" : undefined}
-            className={i === at ? "font-semibold underline underline-offset-4" : "text-text-muted"}
+            className={`border-t-4 pt-2 transition-colors ${i <= at ? "border-accent" : "border-border/15"} ${i === at ? "font-semibold" : "text-text-muted"}`}
           >
-            {t(`steps.${key}`)}
+            <span className="max-sm:sr-only">{t(`steps.${key}`)}</span>
           </li>
         );
       })}
@@ -190,7 +190,7 @@ export function Wizard({ type }: { type: Type }) {
     const link =
       "inline-flex min-h-[var(--tap-target)] items-center rounded-full px-6 font-semibold";
     return (
-      <Card className="max-w-xl p-6">
+      <Card className="p-6 sm:p-8">
         {progress}
         <h2 ref={heading} tabIndex={-1} className="text-xl outline-none">
           {t(saved.type === "event" ? "doneEvent" : "doneTable")}
@@ -256,7 +256,7 @@ export function Wizard({ type }: { type: Type }) {
     );
 
   return (
-    <Card className="max-w-xl p-6">
+    <Card className="p-6 sm:p-8">
       {progress}
       <form noValidate onSubmit={submit} className="space-y-6">
         <h2 ref={heading} tabIndex={-1} className="text-xl outline-none">

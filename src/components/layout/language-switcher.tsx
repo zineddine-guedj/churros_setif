@@ -7,6 +7,7 @@ import { brand } from "@/brand/brand.config";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 
 const names = { fr: "Français", ar: "العربية", en: "English" };
+const order = ["en", "fr", "ar"] as const;
 
 export function LanguageSwitcher() {
   const t = useTranslations("nav");
@@ -19,21 +20,26 @@ export function LanguageSwitcher() {
     if (off) router.replace(pathname, { locale: brand.defaultLocale });
   }, [off, pathname, router]);
   return (
-    <ul aria-label={t("language")} className="flex gap-1">
-      {(enabled ?? brand.locales).map((locale) => (
-        <li key={locale}>
-          <Link
-            href={pathname}
-            locale={locale}
-            hrefLang={locale}
-            aria-label={`${locale === "ar" ? "ع" : locale.toUpperCase()}, ${names[locale]}`}
-            aria-current={locale === current ? "true" : undefined}
-            className="grid size-[var(--tap-target)] place-items-center rounded-full text-xs font-semibold aria-[current]:bg-surface"
-          >
-            {locale === "ar" ? "ع" : locale.toUpperCase()}
-          </Link>
-        </li>
-      ))}
+    <ul
+      aria-label={t("language")}
+      className="flex w-fit items-center gap-1 rounded-full border border-border/20 bg-page p-1"
+    >
+      {order
+        .filter((l) => (enabled ?? brand.locales).includes(l))
+        .map((locale) => (
+          <li key={locale}>
+            <Link
+              href={pathname}
+              locale={locale}
+              hrefLang={locale}
+              aria-label={`${locale === "ar" ? "ع" : locale.toUpperCase()}, ${names[locale]}`}
+              aria-current={locale === current ? "true" : undefined}
+              className={`grid size-[var(--tap-target)] place-items-center rounded-full text-text-muted transition-colors hover:text-text aria-[current]:bg-surface aria-[current]:text-text ${locale === "ar" ? "text-lg" : "text-sm"}`}
+            >
+              {locale === "ar" ? "ع" : locale.toUpperCase()}
+            </Link>
+          </li>
+        ))}
     </ul>
   );
 }

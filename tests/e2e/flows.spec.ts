@@ -19,7 +19,9 @@ async function order(page: Page) {
   await page.goto("/fr/menu");
   await page.getByRole("button", { name: "Ajouter à ma box : Churros Classico" }).click();
   await page.getByRole("button", { name: "Ajouter à ma box : Churros Classico" }).click();
-  await expect(page.getByRole("button", { name: "Ouvrir ma box, 6 sur 6 churros" })).toBeVisible();
+  await expect
+    .poll(() => page.evaluate(() => localStorage.getItem("churros:v1:box")))
+    .toContain('"churros-classico":6');
   await page.goto("/fr/boxes");
   await page.getByLabel("Créneau").selectOption({ index: 1 });
   await page.getByLabel("Nom", { exact: true }).fill("Test Client");
@@ -91,6 +93,32 @@ test.describe("public site", () => {
     await expect(page.getByRole("link", { name: "Ajouter au calendrier" })).toBeVisible();
   });
 
+  test("footer button pauses the looping animations, and remembers it", async ({ page }) => {
+    await page.goto("/fr");
+    await page.getByRole("button", { name: "Mettre les animations en pause" }).click();
+    await expect(page.locator(".reviews-track")).toHaveCSS("animation-play-state", "paused");
+    await page.reload();
+    await expect(page.getByRole("button", { name: "Relancer les animations" })).toBeVisible();
+  });
+
+  test("on a phone, the menu opens on tap and closes after choosing a page", async ({ page }) => {
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto("/fr");
+    const banner = page.getByRole("banner");
+    await expect(banner.getByRole("link", { name: "Boxes" })).toBeHidden();
+    await banner.getByRole("button", { name: "Ouvrir le menu" }).click();
+    await expect(banner.getByRole("link", { name: /English/ })).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(banner.getByRole("link", { name: "Boxes" })).toBeHidden();
+    await banner.getByRole("button", { name: "Ouvrir le menu" }).click();
+    await banner.getByRole("link", { name: "Boxes" }).click();
+    await expect(page).toHaveURL(/\/fr\/boxes/);
+    await expect(banner.getByRole("button", { name: "Ouvrir le menu" })).toHaveAttribute(
+      "aria-expanded",
+      "false",
+    );
+  });
+
   test("/events opens the event form", async ({ page }) => {
     await page.goto("/fr/events");
     await expect(page).toHaveURL(/reservation\?type=event/);
@@ -102,10 +130,10 @@ test.describe("public site", () => {
 
   test("language switch flips to RTL and back", async ({ page }) => {
     await page.goto("/fr/menu");
-    await page.getByRole("link", { name: "العربية" }).click();
+    await page.getByRole("banner").getByRole("link", { name: "العربية" }).click();
     await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
     await expect(page).toHaveURL(/\/ar\/menu/);
-    await page.getByRole("link", { name: "English" }).click();
+    await page.getByRole("banner").getByRole("link", { name: "English" }).click();
     await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
     await expect(page.getByRole("heading", { name: "The menu" })).toBeVisible();
   });
@@ -238,22 +266,12 @@ test.describe("admin", () => {
   test("content edits reach the home page", async ({ page }) => {
     await admin(page, "content");
     await page
-      .getByRole("group", { name: "Annonce 1" })
-      .getByLabel("Français")
-      .fill("Annonce de test");
-    await page
-      .getByRole("group", { name: /Badge promo/ })
-      .getByLabel("Français")
-      .fill("Promo test");
-    await page
       .getByRole("group", { name: /Titre de la page/ })
       .getByLabel("Français")
       .fill("Titre de test");
     await page.getByRole("button", { name: "Enregistrer le contenu" }).click();
     await expect(page.getByText("Enregistré")).toBeVisible();
     await page.goto("/fr");
-    await expect(page.getByText("Annonce de test")).toBeVisible();
-    await expect(page.getByText("Promo test")).toBeVisible();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Titre de test");
   });
 

@@ -756,9 +756,9 @@
     {
       "id": "placeholder",
       "name": {
-        "fr": "Sétif centre (exemple)",
-        "ar": "وسط سطيف (مثال)",
-        "en": "Sétif centre (example)"
+        "fr": "Sétif",
+        "ar": "سطيف",
+        "en": "Sétif"
       },
       "fee": 300,
       "minOrder": 1000

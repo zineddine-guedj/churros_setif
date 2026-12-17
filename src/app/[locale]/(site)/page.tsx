@@ -1,6 +1,5 @@
 import { setRequestLocale } from "next-intl/server";
 import { BuilderTeaser } from "@/components/landing/builder-teaser";
-import { ContactButton } from "@/components/landing/contact-button";
 import { EventsBand } from "@/components/landing/events-band";
 import { FindUs } from "@/components/landing/find-us";
 import { Hero } from "@/components/landing/hero";
@@ -25,7 +24,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <Social />
       <EventsBand />
       <FindUs />
-      <ContactButton />
     </>
   );
 }

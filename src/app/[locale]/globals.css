@@ -75,9 +75,6 @@
     animation: line-up var(--duration-reveal) var(--ease-brand) both;
     animation-delay: calc(var(--i) * var(--stagger));
   }
-  .badge-spin {
-    animation: spin 24s linear infinite;
-  }
   .reviews-track {
     animation: slide 40s linear infinite;
   }
@@ -152,4 +149,62 @@
 .reservation-calendar .rdp-selected .rdp-day_button {
   background: var(--color-accent);
   color: var(--color-on-accent);
+}
+
+html[data-motion-paused] .reviews-track {
+  animation-play-state: paused;
+}
+
+.reservation-calendar.rdp-root :is(.rdp-months, .rdp-month, .rdp-month_grid) {
+  width: 100%;
+  max-width: none;
+}
+
+/* Box builder: churros drop into the box, cards rise in, a full box gives a little hop. */
+.churro-stick {
+  background: repeating-linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--color-accent) 70%, var(--color-brand)) 0 18%,
+    var(--color-accent) 18% 34%
+  );
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .churro-stick {
+    animation: churro-drop 600ms var(--ease-brand) backwards;
+  }
+  .pack-card {
+    animation: pack-rise 600ms var(--ease-brand) backwards;
+  }
+  .box-full {
+    animation: box-hop 700ms var(--ease-brand) 450ms;
+  }
+}
+
+@keyframes churro-drop {
+  from {
+    transform: translateY(-110%);
+  }
+  70% {
+    transform: translateY(6%);
+  }
+}
+
+@keyframes pack-rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+
+@keyframes box-hop {
+  30% {
+    transform: translateY(-0.6rem) rotate(-1.5deg);
+  }
+  55% {
+    transform: translateY(0) rotate(1.5deg);
+  }
+  75% {
+    transform: translateY(-0.2rem) rotate(-0.5deg);
+  }
 }

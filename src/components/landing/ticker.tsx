@@ -5,6 +5,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLocale } from "next-intl";
 import type { Locale } from "@/brand/brand.config";
+import { useMotionPaused } from "@/components/motion/paused";
 import { Star } from "@/components/motion/star";
 import { useSiteData } from "@/data/repo";
 
@@ -12,9 +13,10 @@ export function Ticker() {
   const locale = useLocale() as Locale;
   const items = useSiteData("content")?.ticker;
   const track = useRef<HTMLDivElement>(null);
+  const paused = useMotionPaused();
 
   useEffect(() => {
-    if (!items?.length || !track.current) return;
+    if (!items?.length || !track.current || paused) return;
     gsap.registerPlugin(ScrollTrigger);
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
@@ -34,7 +36,7 @@ export function Ticker() {
       });
     });
     return () => mm.revert();
-  }, [items]);
+  }, [items, paused]);
 
   if (!items?.length) return null;
   const repeated = Array.from({ length: 4 }, () => items).flat();

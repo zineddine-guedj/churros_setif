@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { brand, type Locale } from "@/brand/brand.config";
 import { repo, useSiteData } from "@/data/repo";
 import type { Settings, SiteContent } from "@/data/types";
-import { newId, normalizePhone } from "@/lib/order";
+import { normalizePhone } from "@/lib/order";
 import { Danger, Field, LocalizedField, Page, Panel, Saved, Toggle, field, useMutate } from "./kit";
 
 const blank = () => ({ fr: "", ar: "", en: "" });
@@ -46,11 +46,6 @@ function ContentForm({ initial }: { initial: SiteContent }) {
           value={c.hero}
           onChange={(hero) => change({ ...c, hero })}
         />
-        <LocalizedField
-          label="Badge promo (vide : « À volonté »)"
-          value={c.promo ?? blank()}
-          onChange={(promo) => change({ ...c, promo })}
-        />
       </Panel>
       <Panel className="space-y-4">
         <h2 className="text-base">Bandeau défilant</h2>
@@ -76,54 +71,6 @@ function ContentForm({ initial }: { initial: SiteContent }) {
           onClick={() => change({ ...c, ticker: [...c.ticker, blank()] })}
         >
           Ajouter un message
-        </Button>
-      </Panel>
-      <Panel className="space-y-4">
-        <h2 className="text-base">Barre d’annonce</h2>
-        <p className="text-xs text-text-muted">
-          Le site affiche la première annonce visible, en haut de chaque page.
-        </p>
-        {c.banners.map((b, i) => (
-          <div key={b.id} className="space-y-2 border-t border-border pt-3">
-            <LocalizedField
-              label={`Annonce ${i + 1}`}
-              value={b.text}
-              onChange={(text) =>
-                change({
-                  ...c,
-                  banners: c.banners.map((x) => (x.id === b.id ? { ...x, text } : x)),
-                })
-              }
-            />
-            <div className="flex flex-wrap items-center gap-4">
-              <Toggle
-                label="Visible"
-                checked={b.visible}
-                onChange={(visible) =>
-                  change({
-                    ...c,
-                    banners: c.banners.map((x) => (x.id === b.id ? { ...x, visible } : x)),
-                  })
-                }
-              />
-              <Button
-                variant="outline"
-                className="text-sm"
-                onClick={() => change({ ...c, banners: c.banners.filter((x) => x.id !== b.id) })}
-              >
-                Retirer
-              </Button>
-            </div>
-          </div>
-        ))}
-        <Button
-          variant="outline"
-          className="text-sm"
-          onClick={() =>
-            change({ ...c, banners: [...c.banners, { id: newId(), text: blank(), visible: true }] })
-          }
-        >
-          Ajouter une annonce
         </Button>
       </Panel>
       <div className="flex items-center gap-3">

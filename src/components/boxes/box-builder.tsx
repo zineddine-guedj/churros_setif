@@ -1,7 +1,8 @@
 "use client";
 
+import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
-import type { Locale } from "@/brand/brand.config";
+import { brand, type Locale } from "@/brand/brand.config";
 import { ButtonLink } from "@/components/ui/button";
 import { useOrderableProducts } from "@/data/repo";
 import { formatPrice } from "@/lib/format";
@@ -26,12 +27,15 @@ export function BoxBuilder({ withExtras = false }: { withExtras?: boolean }) {
   const step =
     "grid size-[var(--tap-target)] place-items-center rounded-full bg-surface text-lg font-semibold disabled:opacity-40";
 
+  const rows = box.size <= 6 ? 1 : box.size <= 12 ? 2 : 3;
+  const stick = ["h-48", "h-28", "h-[4.75rem]"][rows - 1];
+
   return (
-    <div className="grid gap-8 lg:grid-cols-2">
-      <div>
-        <fieldset>
-          <legend className="text-sm font-semibold">{t("size")}</legend>
-          <div className="mt-2 flex gap-2">
+    <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] lg:gap-14">
+      <div className="mx-auto w-full max-w-md lg:sticky lg:top-6">
+        <fieldset className="text-center">
+          <legend className="mx-auto text-sm font-semibold">{t("size")}</legend>
+          <div className="mx-auto mt-2 flex w-fit gap-1 rounded-full border border-border/20 bg-page p-1">
             {sizes.map((size) => (
               <button
                 key={size}
@@ -39,57 +43,97 @@ export function BoxBuilder({ withExtras = false }: { withExtras?: boolean }) {
                 aria-pressed={box.size === size}
                 disabled={size < count}
                 onClick={() => box.setSize(size)}
-                className="min-h-[var(--tap-target)] min-w-16 rounded-full border-2 border-border font-semibold aria-pressed:bg-accent aria-pressed:text-on-accent disabled:opacity-40"
+                className="min-h-[var(--tap-target)] min-w-16 rounded-full font-semibold text-text-muted transition-colors aria-pressed:bg-accent aria-pressed:text-on-accent disabled:opacity-40"
               >
                 {size}
               </button>
             ))}
           </div>
         </fieldset>
-        <div aria-hidden className="mt-6 grid grid-cols-6 gap-2 rounded-lg bg-brand p-4">
-          {Array.from({ length: box.size }, (_, i) => (
-            <span
-              key={i}
-              className={`h-12 rounded-full transition-transform duration-300 ${i < count ? "scale-100 bg-accent" : "scale-90 bg-surface"}`}
-            />
-          ))}
+
+        <div
+          aria-hidden
+          className={`mt-6 rounded-lg bg-brand p-3 shadow-xl ${count === box.size ? "box-full" : ""}`}
+        >
+          <p className="pb-3 pt-1 text-center font-display text-lg text-on-brand">{brand.name}</p>
+          <div
+            className={`grid gap-2 rounded-md bg-page p-3 ${rows === 3 ? "grid-cols-8" : "grid-cols-6"}`}
+          >
+            {Array.from({ length: box.size }, (_, i) => (
+              <span
+                key={i}
+                className={`relative overflow-hidden rounded-full border-2 border-dashed border-border/25 transition-[height] duration-500 ${stick}`}
+              >
+                {i < count && (
+                  <span
+                    className="churro-stick absolute -inset-0.5 rounded-full"
+                    style={{ animationDelay: `${(i % 6) * 60}ms` }}
+                  />
+                )}
+              </span>
+            ))}
+          </div>
         </div>
-        <p aria-live="polite" className="mt-3 text-sm font-semibold">
+        <div className="mt-4 h-2 overflow-hidden rounded-full bg-page">
+          <div
+            className="h-full rounded-full bg-accent transition-[width] duration-500"
+            style={{ width: `${(count / box.size) * 100}%` }}
+          />
+        </div>
+        <p aria-live="polite" className="mt-3 text-center text-sm font-semibold">
           {t("slots", { count, size: box.size })}
         </p>
       </div>
-      <div className="flex flex-col">
-        <ul className="divide-y divide-border">
-          {packs.map((p) => {
+      <div className="flex min-w-0 flex-col">
+        <ul className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-3">
+          {packs.map((p, i) => {
             const name = p.name[locale],
               inBox = box.churros[p.id] ?? 0;
             return (
-              <li key={p.id} className="flex items-center gap-3 py-2">
-                <div className="min-w-0 flex-1">
-                  <p className="font-semibold">{name}</p>
-                  <p className="text-xs text-text-muted">
-                    {p.desc[locale]}, {formatPrice(p.price, locale)}
-                  </p>
+              <li
+                key={p.id}
+                style={{ animationDelay: `${i * 70}ms` }}
+                className={`pack-card flex flex-col overflow-hidden rounded-lg bg-page ring-2 transition-[translate,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-lg motion-reduce:hover:translate-y-0 ${inBox ? "ring-accent" : "ring-transparent"}`}
+              >
+                <div className="relative aspect-[4/5] bg-surface">
+                  {p.image && (
+                    <Image
+                      src={p.image}
+                      alt=""
+                      fill
+                      sizes="(min-width: 1280px) 16rem, 45vw"
+                      className="object-cover"
+                    />
+                  )}
                 </div>
-                <button
-                  type="button"
-                  className={step}
-                  aria-label={t("remove", { name })}
-                  disabled={!inBox}
-                  onClick={() => box.removePack(p.id, p.pieces!)}
-                >
-                  −
-                </button>
-                <span className="w-6 text-center tabular-nums">{inBox / p.pieces!}</span>
-                <button
-                  type="button"
-                  className={step}
-                  aria-label={t("add", { name })}
-                  disabled={count + p.pieces! > box.size}
-                  onClick={() => box.addPack(p.id, p.pieces!)}
-                >
-                  +
-                </button>
+                <div className="flex flex-1 flex-col gap-1 p-3 text-center">
+                  <p className="font-semibold leading-tight">{name}</p>
+                  <p className="text-xs text-text-muted">{p.desc[locale]}</p>
+                  <p className="text-sm font-semibold text-price">{formatPrice(p.price, locale)}</p>
+                  <div className="mt-auto flex items-center justify-between pt-2">
+                    <button
+                      type="button"
+                      className={step}
+                      aria-label={t("remove", { name })}
+                      disabled={!inBox}
+                      onClick={() => box.removePack(p.id, p.pieces!)}
+                    >
+                      −
+                    </button>
+                    <span className="min-w-6 text-center font-semibold tabular-nums">
+                      {inBox / p.pieces!}
+                    </span>
+                    <button
+                      type="button"
+                      className={step}
+                      aria-label={t("add", { name })}
+                      disabled={count + p.pieces! > box.size}
+                      onClick={() => box.addPack(p.id, p.pieces!)}
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
               </li>
             );
           })}
