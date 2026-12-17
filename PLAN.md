@@ -21,16 +21,31 @@ We borrow *techniques and structure*, not layouts, images or wording.
 
 ## 2. Blocker + brand capture (Phase 0, do first)
 
-The Instagram account has to be read for the **exact** identity. This cloud session cannot reach the built-in browser (no browser tools exposed, no computer linked), and web search found nothing public. Two ways forward, in order of preference:
-1. **Fastest:** the user pastes/uploads screenshots into chat or drops files in `/assets/brand-raw/` (profile photo/logo, 6-9 posts, highlights, any packaging/menu photo, bio text).
-2. Or re-run this task from the desktop app on the user's machine, where the signed-in built-in browser is reachable.
+**Status: NOT DONE. Handed off to a local session (desktop app) on the user's computer.**
+Cloud sessions cannot reach the built-in browser (no computer linked, `list_computer_folders` returns nothing), so the brand has not been captured. No brand value (HEX, font, price, contact) exists yet; do not invent any.
 
-**Extraction checklist → written to `src/brand/brand.config.ts` + `src/styles/tokens.css` (single source of truth):**
+### Local session brief (Phase 0 only; do not start Milestone 1)
+1. In the desktop app's built-in browser (user already signed in to Instagram), open the `churros_setif` profile. If it is not reachable, ask the user for the exact handle/URL.
+2. Capture into `assets/brand-raw/`: profile photo/logo, 6-9 representative posts, highlight covers, any packaging/menu photos, and `bio.txt` (phone/WhatsApp, address, opening hours, link, hashtags). Add `SOURCES.md` listing each file's origin URL.
+3. Extract the exact identity: sample HEX values from the logo pixels (script, no approximations) for primary, secondary, accent, neutrals; identify logo/feed typefaces and propose Google/licensed equivalents for display, body and Arabic; describe photo style and tone of voice (French / Darija touches, tu or vous).
+4. Write the results to `src/brand/brand.config.ts` and `src/styles/tokens.css` (create the folders; the only place brand values may live) and add a short `BRAND.md`: palette table, WCAG AA contrast check for each text/background pairing, logo clear-space/minimum-size rules, real menu items and prices if visible.
+5. Replace this status block with "Phase 0 done" and list the items still needed from the client.
+6. Commit on a new branch and report back.
+
+**Done means:** assets in `assets/brand-raw/`, tokens and `BRAND.md` exist with verified HEX values, this section updated.
+
+### Extraction checklist (detail)
 - Logo: obtain the original file, vectorise to SVG only if no vector exists (never redraw or alter it). Define clear-space + minimum size + mono/reversed versions.
 - Palette: sample exact HEX with an eyedropper from the logo (primary, secondary, accent, neutrals). No "close enough" colors. If a brand color fails WCAG AA as text, keep the brand color for surfaces/graphics and add a documented *ink-on-brand* pairing.
 - Typefaces: identify the logo/feed fonts; choose licensed/Google equivalents for display + body + Arabic (e.g. a wide heavy grotesk for display, a clean humanist sans for body, Tajawal/Cairo/IBM Plex Arabic for AR) and record why.
 - Photo style (lighting, backgrounds, props), tone of voice (tutoiement? Darija touches?), hashtags, handle, phone/WhatsApp, address, opening hours, real menu + prices, delivery area.
 - **Until assets arrive**: build against clearly-labelled placeholder tokens so the real brand is a one-file swap (no hard-coded colors anywhere else; lint rule + grep check enforce it).
+
+### Fallback if the built-in browser is unavailable
+The user drops screenshots/files into `assets/brand-raw/` (logo, 6-9 posts, highlights, packaging/menu photo, bio text) or pastes them into chat.
+
+### Still needed from the client (known so far)
+Original/vector logo, real menu + prices, opening hours, address, WhatsApp number, delivery zones and fees, real photos/video. To be confirmed after capture.
 
 ---
 
