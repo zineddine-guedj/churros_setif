@@ -1,6 +1,6 @@
 # Tasks: Churros Sétif website (phase 1, front-end only)
 
-Split from `~/Downloads/PLAN.md`. Do the milestones in order and tick tasks as they're done.
+Split from [PLAN.md](PLAN.md). Do the milestones in order and tick tasks as they're done.
 
 References: [brand notes](assets/brand-raw/instagram-notes.md) · [images](assets/images/README.md)
 
